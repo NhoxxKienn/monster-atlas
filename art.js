@@ -177,6 +177,8 @@ window.ART = {
   ],
   "tarasque": [
     {"focus": "70% 50%", "file": "art/tarasque.jpg", "w": 900, "h": 652, "title": "Saint Martha taming the Tarasque", "credit": "Hours of Henry VIII, about 1500", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Taming_the_Tarasque,_from_Hours_of_Henry_VIII.jpg"},
+    {"file": "g/75.jpg", "w": 900, "h": 665, "title": "Statue of the Tarasque at Tarascon", "credit": "Photo Daniel71953", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:TarasqueStatue.jpg"},
+    {"file": "g/76.jpg", "w": 500, "h": 288, "title": "The Tarasque float, used in the town's festival", "credit": "Photographer unknown", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Tarasque_float_(left).jpg"},
     {"file": "g/77.jpg", "w": 675, "h": 900, "title": "The Tarasque swallows a man, carving at Montmajour Abbey", "credit": "Photo SiefkinDR", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Montmajour_Tarasque.JPG"},
     {"file": "g/78.jpg", "w": 900, "h": 580, "title": "The Tarasque of Tarascon, postcard", "credit": "Early 20th century", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:CP_Tarasque_de_Tarascon.jpg"}
   ],
@@ -212,6 +214,7 @@ window.ART = {
   "baba-yaga": [
     {"file": "art/baba-yaga.jpg", "w": 702, "h": 900, "title": "Baba Yaga", "credit": "Ivan Bilibin, 1900", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Bilibin._Baba_Yaga.jpg"},
     {"file": "g/93.jpg", "w": 900, "h": 705, "title": "Baba Yaga dances with a bald old man", "credit": "Russian popular print, 18th century", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Baba-Yaga_Lubok1.jpg"},
+    {"file": "g/94.jpg", "w": 330, "h": 439, "title": "Baba Yaga, from an ABC book", "credit": "Alexandre Benois, 1904", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Baba_Yaga_by_Alexandre_Benois.jpg"},
     {"file": "g/95.jpg", "w": 500, "h": 413, "title": "Baba Yaga rides a pig to fight a crocodile", "credit": "Russian popular print", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Babayaga_lubok.jpg"},
     {"file": "g/96.jpg", "w": 500, "h": 348, "title": "Ivan says farewell to Baba Yaga", "credit": "Ivan Bilibin, 1911", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Ivan_Bilibin_036.jpeg"}
   ],
@@ -221,6 +224,7 @@ window.ART = {
   ],
   "rusalka": [
     {"file": "art/rusalka.jpg", "w": 900, "h": 600, "title": "The Mermaids (Rusalki)", "credit": "Ivan Kramskoi, 1871", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Iwan_Nikolajewitsch_Kramskoj_002.jpg"},
+    {"file": "g/98.jpg", "w": 330, "h": 392, "title": "Rusalka", "credit": "Ivan Bilibin, 1934", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Rusalka_Bilibin.jpg"},
     {"file": "g/99.jpg", "w": 542, "h": 900, "title": "Water nymphs", "credit": "Witold Pruszkowski, 1877", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Witold_Pruszkowski_-_Water_Nymphs_-_MNK_II-a-5_-_National_Museum_Krak%C3%B3w.jpg"}
   ],
   "humbaba": [
@@ -278,6 +282,7 @@ window.ART = {
     {"file": "g/122.jpg", "w": 734, "h": 900, "title": "Arghan Div brings the chest of armour to Hamza", "credit": "Mughal India, 1562–77, Brooklyn Museum", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Arghan_Div_Brings_the_Chest_of_Armor_to_Hamza.jpg"}
   ],
   "roc": [
+    {"file": "art/roc.jpg", "w": 500, "h": 671, "title": "The Roc", "credit": "Edward Julius Detmold, 1924", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Edward_Julius_Detmold49.jpg"},
     {"file": "g/123.jpg", "w": 330, "h": 498, "title": "The Roc carries off Sinbad", "credit": "René Bull, 1898", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Rocweb.jpg"},
     {"file": "g/124.jpg", "w": 500, "h": 365, "title": "Merchants break open the Roc's egg", "credit": "Gustave Doré, 1865", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Sinbad_the_Sailor_(5th_Voyage).jpg"},
     {"file": "g/125.jpg", "w": 900, "h": 686, "title": "Magellan's ship, with a Roc carrying an elephant", "credit": "After Jan van der Straet, 1580s", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Print,_Ferdinandes_Magalanes_Lusitanus,_plate_4_from_%22Americae_Retectio%22,_1580s_(CH_18382163).jpg"}
@@ -413,6 +418,7 @@ window.ART = {
   ],
   "ho-tinh": [
     {"focus": "50% 58%", "file": "art/ho-tinh.jpg", "w": 528, "h": 900, "title": "A nine-tailed fox in Vietnamese print", "credit": "From Henri Oger, Mechanics and Crafts of the People of Annam, 1909", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "url": "https://commons.wikimedia.org/wiki/File:C%C3%A1o_ch%C3%ADn_%C4%91u%C3%B4i_trong_s%C3%A1ch_K%E1%BB%B9_thu%E1%BA%ADt_c%E1%BB%A7a_ng%C6%B0%E1%BB%9Di_An_Nam.jpg"},
+    {"file": "g/182.jpg", "w": 900, "h": 900, "title": "Foxes at play, painting in Độc Lôi Temple", "credit": "Vietnam, 17th to 18th century", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "url": "https://commons.wikimedia.org/wiki/File:C%C3%A1o_v%E1%BB%9Dn_nhau_trong_b%E1%BB%99_tranh_ch%E1%BB%AF_%C4%91%E1%BB%81n_%C4%90%E1%BB%99c_L%C3%B4i_01.jpg"},
     {"file": "p/ho-tinh.jpg", "title": "Hồ Tinh, painting", "w": 832, "h": 624, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""}
   ],
   "bakunawa": [
@@ -543,6 +549,7 @@ window.ART = {
     {"file": "p/sisiutl.jpg", "title": "Sisiutl, painting", "w": 832, "h": 624, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""}
   ],
   "qalupalik": [
+    {"file": "g/386.jpg", "w": 900, "h": 639, "title": "Qungiaruvlik, another Inuit child-stealing spirit, puts a child into her amauti", "credit": "Anarqaq, Iglulik Inuit, in Knud Rasmussen, Intellectual Culture of the Iglulik Eskimos, 1929", "licence": "Public domain in the United States", "licenceUrl": "", "url": "https://archive.org/details/intellectualcult00rasm_1/page/n163"},
     {"file": "p/qalupalik.jpg", "title": "Qalupalik, painting", "w": 832, "h": 624, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""}
   ],
   "curupira": [
@@ -562,6 +569,7 @@ window.ART = {
     {"file": "p/grootslang.jpg", "title": "Grootslang, painting", "w": 832, "h": 624, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""}
   ],
   "asanbosam": [
+    {"file": "g/380.jpg", "focus": "50% 12%", "w": 500, "h": 900, "title": "A Sasabonsam stands before the hunter", "credit": "One of twelve unnamed Gold Coast artists, in R. S. Rattray, Akan-Ashanti Folk-Tales, 1930", "licence": "Public domain in the United States", "licenceUrl": "", "url": "https://archive.org/details/akanashantifolkt0000ratt/page/n204"},
     {"file": "p/asanbosam-culture.jpg", "title": "Asanbosam, after Fante Asafo flags", "w": 832, "h": 624, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""},
     {"file": "p/asanbosam.jpg", "title": "Asanbosam, painting", "w": 832, "h": 624, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""}
   ],
@@ -597,6 +605,8 @@ window.ART = {
   ],
   "lioness-demon": [
     {"file": "g/397.jpg", "w": 900, "h": 509, "title": "Standing lions with folded arms, from a seal pressed into a clay tablet at Susa, Iran", "credit": "Drawn by Gustave Jéquier, 1905", "licence": "Public domain", "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/", "url": "https://archive.org/details/s3mmoires08franuoft/page/n20"},
+    {"file": "m/28-5.jpg", "w": 900, "h": 591, "title": "Lions standing like people under a row of mountains and trees, from a seal at Susa, Iran", "credit": "Drawn in Léon Legrain, Empreintes de cachets élamites, 1921", "licence": "Public domain in the United States", "licenceUrl": "", "url": "https://archive.org/details/mmoires16franuoft/page/n102"},
+    {"file": "m/29-0.jpg", "w": 900, "h": 554, "title": "Three big cats kneeling in boats, from a seal at Susa, Iran", "credit": "Drawn in Léon Legrain, Empreintes de cachets élamites, 1921", "licence": "Public domain in the United States", "licenceUrl": "", "url": "https://archive.org/details/mmoires16franuoft/page/n114"},
     {"file": "p/lioness-demon-culture.jpg", "title": "Guennol Lioness, after Proto-Elamite seals", "w": 832, "h": 624, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""},
     {"file": "p/lioness-demon.jpg", "title": "Guennol Lioness, painting", "w": 832, "h": 624, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""}
   ],
@@ -614,6 +624,8 @@ window.ART = {
     {"file": "p/lion-man.jpg", "w": 832, "h": 624, "title": "Lion-man, painting", "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""}
   ],
   "sorcerer": [
+    {"file": "g/204.jpg", "w": 1410, "h": 1500, "title": "The Sorcerer, after the sketch by Henri Breuil", "credit": "Wellcome Collection", "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0", "url": "https://commons.wikimedia.org/wiki/File:The_Sorcerer_cave_art._Sketch_of_Breuil%27s_drawing._Photograph._Wellcome_M0008769.jpg"},
+    {"file": "g/sorcerer-closeup.jpg", "w": 1500, "h": 1239, "title": "The Sorcerer, close up", "credit": "Wellcome Collection, details marked", "licence": "CC BY 4.0", "licenceUrl": "https://creativecommons.org/licenses/by/4.0", "url": "https://commons.wikimedia.org/wiki/File:The_Sorcerer_cave_art._Sketch_of_Breuil%27s_drawing._Photograph._Wellcome_M0008769.jpg"},
     {"file": "p/sorcerer.jpg", "w": 832, "h": 624, "title": "The Sorcerer, painting", "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""}
   ],
   "fish-people": [
@@ -650,7 +662,8 @@ window.ART = {
     {"file": "p/asag.jpg", "w": 832, "h": 624, "title": "Asag, painting", "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""}
   ],
   "illuyanka": [
-    {"file": "g/218.jpg", "w": 900, "h": 329, "title": "The Storm God kills Illuyanka", "credit": "Neo-Hittite, 850–800 BCE, Museum of Anatolian Civilizations, Ankara; photo Georges Jansoone", "licence": "CC BY-SA 3.0", "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/", "url": "https://commons.wikimedia.org/wiki/File:Museum_of_Anatolian_Civilizations082_kopie1jpg.jpg"}
+    {"file": "g/218.jpg", "w": 900, "h": 329, "title": "The Storm God kills Illuyanka", "credit": "Neo-Hittite, 850–800 BCE, Museum of Anatolian Civilizations, Ankara; photo Georges Jansoone", "licence": "CC BY-SA 3.0", "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/", "url": "https://commons.wikimedia.org/wiki/File:Museum_of_Anatolian_Civilizations082_kopie1jpg.jpg"},
+    {"file": "m/29-1.jpg", "w": 900, "h": 399, "title": "The Storm God helps Inaras against the great serpent, drawn from a relief at Malatya", "credit": "John Garstang, The Hittite Empire, 1929", "licence": "Public domain in the United States", "licenceUrl": "", "url": "https://archive.org/details/garstang-1929-hittite-empire/page/n226"}
   ],
   "nemean-lion": [
     {"focus": "50% 50%", "file": "g/219.jpg", "w": 900, "h": 541, "title": "Hercules and the Nemean lion", "credit": "Peter Paul Rubens, 17th century", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Heracles_and_the_Nemea_Lion_Pieter_Paul_Rubens.jpg"},
@@ -735,6 +748,7 @@ window.ART = {
     {"focus": "50% 97%", "file": "g/264.jpg", "w": 250, "h": 473, "title": "Title page of A Straunge and Terrible Wunder", "credit": "Abraham Fleming, 1577", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:A_Staunge_and_terrible_Wunder.jpg"}
   ],
   "loch-ness-monster": [
+    {"file": "g/265.jpg", "w": 500, "h": 312, "title": "The monster as Arthur Grant described it", "credit": "Sketch, 1934", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Arthur_Grant_loch_ness_sketch.png"},
     {"file": "m/18-0.jpg", "w": 900, "h": 149, "title": "The great sea serpent seen from HMS Daedalus in 1848, a relative at sea", "credit": "Engraving, 1848, reprinted in A. C. Oudemans, The Great Sea-Serpent, 1892", "licence": "Public domain", "licenceUrl": "", "url": "https://archive.org/details/greatseaserpenth00oude/page/273"}
   ],
   "unicorn": [
@@ -745,11 +759,13 @@ window.ART = {
     {"file": "m/4-0.jpg", "w": 733, "h": 900, "title": "A wild woman with a unicorn", "credit": "Strasbourg tapestry, about 1500", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Wildweibchen_mit_Einhorn.jpg"}
   ],
   "vodyanoy": [
+    {"file": "g/271.jpg", "w": 692, "h": 900, "title": "Vodyanoy", "credit": "Ivan Bilibin, 1934", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Vodyanoy.jpg"},
     {"file": "m/4-1.jpg", "w": 500, "h": 371, "title": "Vodyanoy", "credit": "V. Malyshev, 1910", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BB%D1%8B%D1%88%D0%B5%D0%B2_%D0%92%D0%BE%D0%B4%D1%8F%D0%BD%D0%BE%D0%B9_1910.png"},
     {"file": "m/4-2.jpg", "w": 500, "h": 636, "title": "Vodník, his Czech cousin", "credit": "Mikoláš Aleš, published 1921", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Alois_Jir%C3%A1sek_sborn%C3%ADk_I-p308-vodn%C3%ADk.jpg"}
   ],
   "leshy": [
-    {"file": "g/274.jpg", "w": 500, "h": 422, "title": "Leshy, a magazine cover", "credit": "N. N. Brut, 1906", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Leshy_(1906).jpg"}
+    {"file": "g/274.jpg", "w": 500, "h": 422, "title": "Leshy, a magazine cover", "credit": "N. N. Brut, 1906", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Leshy_(1906).jpg"},
+    {"file": "m/4-3.jpg", "w": 330, "h": 435, "title": "Leshy", "credit": "Ivan Yizhakevych, 1904", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Leshiy_by_Ivan_Yizhakevych.jpg"}
   ],
   "koschei": [
     {"file": "g/276.jpg", "w": 900, "h": 604, "title": "Kashchey the Immortal", "credit": "Viktor Vasnetsov, 1920s", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Viktor_Vasnetsov_Kashchey_the_Immortal.jpg"},
@@ -799,6 +815,7 @@ window.ART = {
     {"file": "m/7-3.jpg", "w": 900, "h": 900, "title": "Bowl with a chained demon, buried to trap evil spirits", "credit": "Nippur, 6th to 7th century; photo Marie-Lan Nguyen", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Incantation_bowl_demon_Met_L1999.83.3.jpg"}
   ],
   "mami-wata": [
+    {"file": "g/303.jpg", "w": 675, "h": 900, "title": "Mami Wata in a boat", "credit": "Nigeria; photo Daderot", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Figure_of_Mammy_Wata_in_Boat,_Nigeria_-_Staatliches_Museum_f%C3%BCr_V%C3%B6lkerkunde_M%C3%BCnchen_-_DSC08436.JPG"},
     {"file": "m/7-4.jpg", "w": 250, "h": 357, "title": "The snake charmer, the poster behind today's Mami Wata", "credit": "Chromolithograph, 1880s", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Mami_Wata_poster.png"}
   ],
   "garuda": [
@@ -828,6 +845,7 @@ window.ART = {
     {"file": "m/9-4.jpg", "w": 500, "h": 479, "title": "A qilin in the dragon-fish style", "credit": "Ming dynasty; photo Leonard", "licence": "CC SA 1.0", "licenceUrl": "http://creativecommons.org/licenses/sa/1.0/", "url": "https://commons.wikimedia.org/wiki/File:MingQilinDragonFish.jpg"}
   ],
   "long": [
+    {"file": "g/319.jpg", "w": 500, "h": 502, "title": "C-shaped jade dragon, one of the oldest known", "credit": "Hongshan culture, China; photo Wheielapn", "licence": "GFDL", "licenceUrl": "http://www.gnu.org/copyleft/fdl.html", "url": "https://commons.wikimedia.org/wiki/File:C-shaped_jade_dragon.jpg"},
     {"file": "m/9-5.jpg", "w": 876, "h": 900, "title": "Tile with a Chinese-style dragon", "credit": "Iran, 1270s; photo David Jackson", "licence": "CC BY-SA 2.0 uk", "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/uk/deed.en", "url": "https://commons.wikimedia.org/wiki/File:BLW_Wall-tile_with_Dragon.jpg"},
     {"file": "m/10-0.jpg", "w": 675, "h": 900, "title": "Silk tapestry with a dragon", "credit": "China, Tokyo National Museum; photo Daderot", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Kesi_fragment_with_dragon_design_on_purple_ground,_China,_Yuan_dynasty,_1200s-1300s_AD,_textile_-_Tokyo_National_Museum_-_Tokyo,_Japan_-_DSC08441.jpg"}
   ],
@@ -888,6 +906,7 @@ window.ART = {
   ],
   "piasa": [
     {"file": "g/347.jpg", "w": 500, "h": 322, "title": "The Piasa, copied from a drawing said to date from 1825", "credit": "Published by William McAdams, 1887", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:McAdams(1887)-p007-Piasa.png"},
+    {"file": "m/13-0.jpg", "w": 900, "h": 604, "title": "The Piasa repainted on the cliff at Alton, Illinois", "credit": "Photo Burfalcy", "licence": "CC BY-SA 3.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0", "url": "https://commons.wikimedia.org/wiki/File:Piasa-Bird-Alton-IL.jpg"},
     {"file": "m/13-1.jpg", "w": 900, "h": 653, "title": "The Piasa rock on the Mississippi", "credit": "Henry Lewis, 1857", "licence": "No known copyright restrictions", "licenceUrl": "https://www.flickr.com/commons/usage/", "url": "https://commons.wikimedia.org/wiki/File:Das_illustrirte_Mississippithal_-_dargestellt_in_80_nach_der_natur_aufgenommenen_ansichten_vom_wasserfalle_zu_St._Anthony_an_bis_zum_gulf_von_Mexico_(1857)_(14796906983).jpg"}
   ],
   "sasquatch": [
