@@ -1,0 +1,111 @@
+// Browser smoke test: loads the site and uses its main features. Run: npm run test:smoke
+// Set CHROME_PATH to use an installed Chrome instead of Playwright's Chromium.
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { serve } from "../tools/serve.mjs";
+
+const server = await serve();
+const base = `http://127.0.0.1:${server.address().port}/`;
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+const page = await browser.newPage();
+const problems = [];
+page.on("pageerror", (e) => problems.push(`page error: ${e.message}`));
+page.on("console", (m) => m.type() === "error" && problems.push(`console: ${m.text()}`));
+page.on("requestfailed", (r) => problems.push(`request failed: ${r.url()}`));
+page.on("response", (r) => r.status() >= 400 && problems.push(`HTTP ${r.status()}: ${r.url()}`));
+
+const step = async (name, fn) => {
+  try {
+    await fn();
+    console.log(`✓ ${name}`);
+  } catch (e) {
+    console.error(`✗ ${name}\n${e.message}`);
+    process.exitCode = 1;
+  }
+};
+const count = () => page.locator("#grid .card").count();
+
+try {
+  await page.goto(base);
+
+  await step("catalogue lists every monster", async () => {
+    const total = Number(await page.locator("#n").textContent());
+    assert.ok(total > 100);
+    assert.equal(await count(), total);
+    assert.equal(await page.locator("#count").textContent(), `${total} monsters`);
+    assert.ok((await page.locator("#beast path").count()) > 10, "hero art is drawn");
+  });
+
+  await step("search, type and region filters", async () => {
+    const total = await count();
+    await page.fill("#q", "hydra");
+    const found = await count();
+    assert.ok(found >= 1 && found < total);
+    assert.match(await page.locator("#grid .card h3").first().textContent(), /Hydra/);
+    await page.fill("#q", "zzzzzz");
+    assert.equal(await count(), 0);
+    await page.locator("#none").waitFor({ state: "visible" });
+    await page.click("#clear");
+    assert.equal(await count(), total);
+    await page.selectOption("#kind", "sea");
+    const sea = await count();
+    assert.ok(sea > 0 && sea < total);
+    await page.selectOption("#kind", "");
+    await page.locator("#regions button").nth(1).click();
+    assert.ok((await count()) < total);
+    assert.equal(await page.locator('#regions [aria-pressed="true"]').count(), 1);
+    await page.locator("#regions button").first().click();
+    assert.equal(await count(), total);
+  });
+
+  await step("sorting", async () => {
+    await page.selectOption("#sort", "name");
+    const names = await page.locator("#grid .card h3").allTextContents();
+    assert.deepEqual(names, [...names].sort(new Intl.Collator("en").compare));
+  });
+
+  await step("monster page, picture viewer, back to the list", async () => {
+    await page.goto(`${base}#hydra`);
+    await page.locator("#one h1").waitFor();
+    assert.equal(await page.locator("#one h1").textContent(), "Lernaean Hydra");
+    assert.equal(await page.locator("#list").isHidden(), true);
+    assert.equal(await page.title(), "Lernaean Hydra – Atlas of mythological monsters");
+    await page.locator("#one .zoom").first().click();
+    await page.locator("#view[open]").waitFor();
+    assert.match(await page.locator("#vn").textContent(), /^1 of \d+$/);
+    await page.keyboard.press("ArrowRight");
+    assert.match(await page.locator("#vn").textContent(), /^2 of \d+$/);
+    await page.click("#vc");
+    assert.equal(await page.locator("#view[open]").count(), 0);
+    await page.click("#one .back");
+    await page.locator("#list").waitFor({ state: "visible" });
+  });
+
+  await step("gallery filters", async () => {
+    await page.goto(`${base}#gallery`);
+    await page.locator("#gal h1").waitFor();
+    const covers = await page.locator("#wall .card").count();
+    assert.ok(covers > 100);
+    await page.selectOption("#gshow", "all");
+    const pictures = await page.locator("#wall .zoom").count();
+    assert.ok(pictures > covers);
+    await page.selectOption("#gregion", { index: 1 });
+    assert.ok((await page.locator("#wall .zoom").count()) < pictures);
+    await page.locator("#wall .zoom").first().click();
+    await page.locator("#view[open]").waitFor();
+    await page.click("#vc");
+  });
+
+  await step("random monster and unknown routes", async () => {
+    await page.goto(base);
+    await page.click("#any");
+    await page.locator("#one").waitFor({ state: "visible" });
+    await page.goto(`${base}#nonsense`);
+    await page.locator("#list").waitFor({ state: "visible" });
+  });
+
+  await step("no errors or failed requests", async () => assert.deepEqual(problems, []));
+} finally {
+  await browser.close();
+  server.close();
+}
