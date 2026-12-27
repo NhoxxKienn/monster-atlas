@@ -1,0 +1,104 @@
+// Checks the data files and the pictures they point to. Run: npm run validate
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const errors = [];
+const fail = (msg) => errors.push(msg);
+
+// The data files are plain browser scripts, so run them in a context with a fake window.
+const html = readFileSync(join(root, "index.html"), "utf8");
+const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
+const sandbox = { console };
+sandbox.window = sandbox;
+vm.createContext(sandbox);
+for (const file of scripts.filter((f) => /^(monsters-\d|art|links)\.js$/.test(f))) {
+  vm.runInContext(readFileSync(join(root, file), "utf8"), sandbox, { filename: file });
+}
+const MONSTERS = sandbox.MONSTERS ?? [];
+const ART = sandbox.ART ?? {};
+const LINKS = vm.runInContext("typeof LINKS==='undefined'?{}:LINKS", sandbox);
+const COVER = JSON.parse(html.match(/const COVER=(\{.*?\});/)[1]);
+const KINDS = Object.fromEntries(
+  [...html.match(/const KINDS=\{(.*?)\};/)[1].matchAll(/(\w+):'([^']*)'/g)].map((m) => [m[1], m[2]]),
+);
+
+for (const f of scripts) if (!existsSync(join(root, f))) fail(`index.html loads missing script ${f}`);
+
+const jpegSize = (file) => {
+  const b = readFileSync(file);
+  if (b[0] !== 0xff || b[1] !== 0xd8) return null;
+  for (let i = 2; i < b.length; ) {
+    if (b[i] !== 0xff) return null;
+    const type = b[i + 1];
+    if (type >= 0xc0 && type <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(type)) {
+      return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+    }
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  return null;
+};
+
+const ids = new Set();
+const required = ["id", "name", "aka", "region", "culture", "kind", "source", "short", "title", "story", "look", "defence", "art"];
+for (const m of MONSTERS) {
+  if (ids.has(m.id)) fail(`duplicate monster id ${m.id}`);
+  ids.add(m.id);
+  if (!/^[a-z0-9-]+$/.test(m.id ?? "")) fail(`bad monster id ${m.id}`);
+  for (const k of required) if (!m[k] || (Array.isArray(m[k]) && !m[k].length)) fail(`${m.id}: missing ${k}`);
+  if (m.kind && !KINDS[m.kind]) fail(`${m.id}: unknown kind ${m.kind}`);
+  if (!("age" in m) || (m.age !== null && !Number.isFinite(m.age))) fail(`${m.id}: age must be a number or null`);
+}
+if (MONSTERS.length < 1) fail("no monsters loaded");
+
+const used = new Set();
+for (const [id, list] of Object.entries(ART)) {
+  if (!ids.has(id)) fail(`ART has unknown monster ${id}`);
+  list.forEach((a, i) => {
+    const at = `ART.${id}[${i}]`;
+    for (const k of ["file", "title", "credit"]) if (!a[k]) fail(`${at}: missing ${k}`);
+    if (!(a.w > 0 && a.h > 0)) fail(`${at}: bad w/h`);
+    if (a.url && !/^https:\/\//.test(a.url)) fail(`${at}: url must be https`);
+    if (a.licenceUrl && !/^https:\/\//.test(a.licenceUrl)) fail(`${at}: licenceUrl must be https`);
+    if (!a.licence) fail(`${at}: missing licence`);
+    if (!a.file || a.file.startsWith("k/")) return;
+    used.add(a.file);
+    const path = join(root, a.file);
+    if (!existsSync(path)) return fail(`${at}: missing file ${a.file}`);
+    const size = jpegSize(path);
+    if (!size) fail(`${at}: ${a.file} is not a readable JPEG`);
+    else if (size.w !== a.w || size.h !== a.h) fail(`${at}: ${a.file} is ${size.w}x${size.h}, data says ${a.w}x${a.h}`);
+  });
+}
+
+for (const [id, c] of Object.entries(COVER)) {
+  if (!ids.has(id)) fail(`COVER has unknown monster ${id}`);
+  if (!ART[id]?.[c[0]]) fail(`COVER.${id}: picture ${c[0]} does not exist`);
+  if (c.length < 2) {
+    const cut = `c/${id}.jpg`;
+    used.add(cut);
+    if (!existsSync(join(root, cut))) fail(`COVER.${id}: missing cut-out ${cut}`);
+  } else if (c.length !== 4 || c.some((v) => typeof v !== "number")) fail(`COVER.${id}: needs [picture, width, left, top]`);
+}
+
+for (const [id, list] of Object.entries(LINKS)) {
+  if (!ids.has(id)) fail(`LINKS has unknown monster ${id}`);
+  for (const [t, u] of list) if (!t || !/^https?:\/\//.test(u)) fail(`LINKS.${id}: bad link ${t} ${u}`);
+}
+
+// Every picture on disk should be used, or it is dead weight in the repository.
+for (const dir of ["art", "c", "g", "m", "p"]) {
+  for (const f of readdirSync(join(root, dir))) {
+    const rel = `${dir}/${f}`;
+    if (statSync(join(root, rel)).isFile() && !used.has(rel)) fail(`unused file ${rel}`);
+  }
+}
+
+if (errors.length) {
+  console.error(errors.map((e) => `✗ ${e}`).join("\n"));
+  console.error(`\n${errors.length} problem(s).`);
+  process.exit(1);
+}
+console.log(`OK: ${MONSTERS.length} monsters, ${Object.values(ART).flat().length} pictures, ${Object.keys(COVER).length} covers, ${Object.keys(LINKS).length} link lists.`);
