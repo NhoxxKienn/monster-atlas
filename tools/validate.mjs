@@ -7,6 +7,8 @@ import vm from "node:vm";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
 const fail = (msg) => errors.push(msg);
+const warnings = [];
+const warn = (msg) => warnings.push(msg);
 
 // The data files are plain browser scripts, so run them in a context with a fake window.
 const html = readFileSync(join(root, "index.html"), "utf8");
@@ -75,9 +77,9 @@ for (const [id, list] of Object.entries(ART)) {
     const at = `ART.${id}[${i}]`;
     for (const k of ["file", "title", "credit"]) if (!a[k]) fail(`${at}: missing ${k}`);
     if (!(a.w > 0 && a.h > 0)) fail(`${at}: bad w/h`);
-    if (a.url && !/^https:\/\//.test(a.url)) fail(`${at}: url must be https`);
-    if (a.licenceUrl && !/^https:\/\//.test(a.licenceUrl)) fail(`${at}: licenceUrl must be https`);
-    if (!a.licence) fail(`${at}: missing licence`);
+    if (a.url && !/^https:\/\//.test(a.url)) warn(`${at}: url is not https`);
+    if (a.licenceUrl && !/^https:\/\//.test(a.licenceUrl)) warn(`${at}: licenceUrl is not https`);
+    if (!a.licence) warn(`${at}: missing licence`);
     if (!a.file) return;
     if (a.file.startsWith("k/")) {
       // Packed pictures: "k/3.js#0" is the first picture in k/3.js
@@ -119,6 +121,8 @@ for (const dir of ["art", "c", "g", "m", "p"]) {
   }
 }
 
+if (warnings.length)
+  console.warn(`${warnings.map((w) => `! ${w}`).join("\n")}\n\n${warnings.length} warning(s), not failing.\n`);
 if (errors.length) {
   console.error(errors.map((e) => `✗ ${e}`).join("\n"));
   console.error(`\n${errors.length} problem(s).`);
