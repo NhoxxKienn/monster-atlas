@@ -32,7 +32,7 @@ You need Node 20 or later. Run `npm ci` once, and `npx playwright install chromi
 | Command | What |
 | --- | --- |
 | `npm run format` / `npm run format:check` | Format, or check the format of, the code and CSS with Prettier. The data files in `data/` are left alone |
-| `npm run validate` | Checks the data: unique ids, fields, types, that every picture exists and has the size given in `art.js`, covers, links, and pictures that nothing uses |
+| `npm run validate` | Checks the data: unique ids, fields, types, that every picture exists and has the size given in `data/art.js`, covers, links, and pictures that nothing uses |
 | `npm run test:smoke` | Opens the site in a browser and tries search, filters, sorting, a monster page, the viewer, the gallery and the random button |
 | `npm run check` | All three |
 | `npm run serve` | Serves the site at http://127.0.0.1:8000/ |
@@ -45,7 +45,7 @@ The same checks run on every pull request (`.github/workflows/ci.yml`).
 | --- | --- |
 | Code | [MIT](LICENSE) |
 | Texts about the monsters | [CC BY-SA 4.0](LICENSE-TEXTS.txt): reuse them if you name "Atlas of monsters", link here and share changes under the same licence |
-| Pictures of artworks | Each has its own licence, not the two above. It is shown under the picture on the site, and listed in `art.js` with the artist and the source |
+| Pictures of artworks | Each has its own licence, not the two above. It is shown under the picture on the site, and listed in `data/art.js` with the artist and the source |
 | Pictures marked "Made with AI" | [CC0](https://creativecommons.org/publicdomain/zero/1.0/), as far as there are any rights in them |
 | Fonts | SIL Open Font License, in `fonts/` |
 

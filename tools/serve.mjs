@@ -15,13 +15,19 @@ const types = {
 
 export function serve(port = 0) {
   const server = createServer(async (req, res) => {
-    let path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname));
+    let path;
+    try {
+      path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname));
+    } catch {
+      return res.writeHead(400).end("Bad request");
+    }
     if (path.endsWith("/")) path += "index.html";
     const file = join(root, path);
     if (!file.startsWith(root)) return res.writeHead(403).end();
     try {
+      const body = await readFile(file);
       res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" });
-      res.end(await readFile(file));
+      res.end(body);
     } catch {
       res.writeHead(404).end("Not found");
     }

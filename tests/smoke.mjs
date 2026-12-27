@@ -50,6 +50,8 @@ try {
     await page.selectOption("#kind", "sea");
     const sea = await count();
     assert.ok(sea > 0 && sea < total);
+    const seaNames = await page.locator("#grid .card h3").allTextContents();
+    assert.ok(seaNames.includes("Kraken") && !seaNames.includes("Lernaean Hydra"));
     await page.selectOption("#kind", "");
     await page.locator("#regions button").nth(1).click();
     assert.ok((await count()) < total);
