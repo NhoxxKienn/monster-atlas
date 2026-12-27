@@ -14,23 +14,21 @@ const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) 
 const sandbox = { console };
 sandbox.window = sandbox;
 vm.createContext(sandbox);
-for (const file of scripts.filter((f) => /^(monsters-\d|art|links)\.js$/.test(f))) {
+for (const file of scripts.filter((f) => /^data\//.test(f))) {
   vm.runInContext(readFileSync(join(root, file), "utf8"), sandbox, { filename: file });
 }
 const MONSTERS = sandbox.MONSTERS ?? [];
 const ART = sandbox.ART ?? {};
-const LINKS = vm.runInContext("typeof LINKS==='undefined'?{}:LINKS", sandbox);
-const COVER = JSON.parse(html.match(/const COVER=(\{.*?\});/)[1]);
-const KINDS = Object.fromEntries(
-  [...html.match(/const KINDS=\{(.*?)\};/)[1].matchAll(/(\w+):'([^']*)'/g)].map((m) => [m[1], m[2]]),
-);
+const LINKS = sandbox.LINKS ?? {};
+const COVER = sandbox.COVER ?? {};
+const KINDS = sandbox.KINDS ?? {};
 
 for (const f of scripts) if (!existsSync(join(root, f))) fail(`index.html loads missing script ${f}`);
 
 const jpegSize = (file) => {
   const b = readFileSync(file);
   if (b[0] !== 0xff || b[1] !== 0xd8) return null;
-  for (let i = 2; i < b.length; ) {
+  for (let i = 2; i < b.length;) {
     if (b[i] !== 0xff) return null;
     const type = b[i + 1];
     if (type >= 0xc0 && type <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(type)) {
@@ -42,7 +40,21 @@ const jpegSize = (file) => {
 };
 
 const ids = new Set();
-const required = ["id", "name", "aka", "region", "culture", "kind", "source", "short", "title", "story", "look", "defence", "art"];
+const required = [
+  "id",
+  "name",
+  "aka",
+  "region",
+  "culture",
+  "kind",
+  "source",
+  "short",
+  "title",
+  "story",
+  "look",
+  "defence",
+  "art",
+];
 for (const m of MONSTERS) {
   if (ids.has(m.id)) fail(`duplicate monster id ${m.id}`);
   ids.add(m.id);
@@ -80,7 +92,8 @@ for (const [id, c] of Object.entries(COVER)) {
     const cut = `c/${id}.jpg`;
     used.add(cut);
     if (!existsSync(join(root, cut))) fail(`COVER.${id}: missing cut-out ${cut}`);
-  } else if (c.length !== 4 || c.some((v) => typeof v !== "number")) fail(`COVER.${id}: needs [picture, width, left, top]`);
+  } else if (c.length !== 4 || c.some((v) => typeof v !== "number"))
+    fail(`COVER.${id}: needs [picture, width, left, top]`);
 }
 
 for (const [id, list] of Object.entries(LINKS)) {
@@ -101,4 +114,6 @@ if (errors.length) {
   console.error(`\n${errors.length} problem(s).`);
   process.exit(1);
 }
-console.log(`OK: ${MONSTERS.length} monsters, ${Object.values(ART).flat().length} pictures, ${Object.keys(COVER).length} covers, ${Object.keys(LINKS).length} link lists.`);
+console.log(
+  `OK: ${MONSTERS.length} monsters, ${Object.values(ART).flat().length} pictures, ${Object.keys(COVER).length} covers, ${Object.keys(LINKS).length} link lists.`,
+);

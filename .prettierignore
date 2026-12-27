@@ -1,0 +1,11 @@
+node_modules/
+package-lock.json
+# Generated data: long lines of text and picture metadata
+data/art.js
+data/links.js
+data/monsters-*.js
+data/covers.js
+data/emblems.js
+fonts/
+*.md
+index.html
