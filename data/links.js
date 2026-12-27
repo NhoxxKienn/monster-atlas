@@ -1,4 +1,4 @@
-const LINKS={
+window.LINKS = {
 "cave-hunters":[["Oktaviana and others, Nature 2024", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11269172"], ["Wikipedia, Caves in the Maros-Pangkep karst", "https://en.wikipedia.org/wiki/Caves_in_the_Maros-Pangkep_karst"]],
 "lion-man":[["Archaeology magazine, 2012", "https://archaeology.org/issues/march-april-2012/features/new-life-for-the-lion-man/"], ["Show Caves, Löwenmensch", "https://showcaves.com/english/explain/Archaeology/Loewenmensch.html"], ["Wikipedia, Lion-man", "https://en.wikipedia.org/wiki/Lion-man"]],
 "bison-man":[["Bradshaw Foundation, Venus and the Sorcerer", "https://bradshawfoundation.com/chauvet/venus_sorcerer.php"], ["Wikipedia, Chauvet Cave", "https://en.wikipedia.org/wiki/Chauvet_Cave"]],

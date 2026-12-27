@@ -3,7 +3,9 @@
   "private": true,
   "description": "Atlas of mythological monsters: a static site, no build step.",
   "license": "MIT",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "serve": "node tools/serve.mjs",
     "validate": "node tools/validate.mjs",

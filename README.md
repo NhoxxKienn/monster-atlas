@@ -4,7 +4,40 @@ An illustrated atlas of 167 mythological monsters from around the world, with th
 
 Live at https://nhoxxkienn.github.io/monster-atlas/
 
-It is a plain website without a build step: open `index.html` in a browser. The texts are in `monsters-1.js` and `monsters-2.js`, the "Read more" links in `links.js`, and the list of pictures in `art.js`.
+It is a plain website without a build step: open `index.html` in a browser. It is published as it is on GitHub Pages (the `.nojekyll` file turns off Jekyll).
+
+## Where things are
+
+| Path | What |
+| --- | --- |
+| `index.html` | The page |
+| `css/styles.css` | All styles (`fonts/fonts.css` has the fonts) |
+| `data/monsters-1.js`, `data/monsters-2.js` | The texts about the monsters |
+| `data/links.js` | The "Read more" links |
+| `data/art.js` | The list of pictures, with artist, licence and source |
+| `data/covers.js`, `data/kinds.js`, `data/emblems.js` | Card covers, the types of monster, and the emblems shown when there is no picture |
+| `js/util.js`, `js/data.js` | Small helpers, and the one place the data is read |
+| `js/images.js` | Picture loading, cards' pictures and credits |
+| `js/catalogue.js` | Search, filters, the list and the page of one monster |
+| `js/gallery.js`, `js/viewer.js` | The gallery and the picture viewer |
+| `js/hero.js` | The Hydra drawing on the home page |
+| `js/main.js` | Routing by the `#` in the address, and start-up |
+
+The scripts are plain scripts, not ES modules, so the site still works when `index.html` is opened from disk. They share one `Atlas` object, and the order of the `<script>` tags in `index.html` matters.
+
+## Checks
+
+You need Node 20 or later. Run `npm ci` once, and `npx playwright install chromium` unless you set `CHROME_PATH` to an installed Chrome.
+
+| Command | What |
+| --- | --- |
+| `npm run format` / `npm run format:check` | Format, or check the format of, the code and CSS with Prettier. The data files in `data/` are left alone |
+| `npm run validate` | Checks the data: unique ids, fields, types, that every picture exists and has the size given in `art.js`, covers, links, and pictures that nothing uses |
+| `npm run test:smoke` | Opens the site in a browser and tries search, filters, sorting, a monster page, the viewer, the gallery and the random button |
+| `npm run check` | All three |
+| `npm run serve` | Serves the site at http://127.0.0.1:8000/ |
+
+The same checks run on every pull request (`.github/workflows/ci.yml`).
 
 ## Licence
 
