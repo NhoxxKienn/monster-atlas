@@ -410,7 +410,8 @@ window.ART = {
     {"file": "m/26-3.jpg", "w": 589, "h": 900, "title": "Ōya Tarō Mitsukuni watches skeletons fight", "credit": "Tsukioka Yoshitoshi, 1865, National Diet Library, Japan", "licence": "Public domain", "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/", "url": "https://dl.ndl.go.jp/pid/1311781"}
   ],
   "gumiho": [
-    {"file": "art/gumiho.jpg", "w": 330, "h": 330, "title": "Gumiho", "credit": "Modern drawing, National Institute of Korean Language", "licence": "CC BY-SA 2.0 KR", "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/", "url": "https://commons.wikimedia.org/wiki/File:KUMIHO.jpg"}
+    {"file": "art/gumiho.jpg", "w": 330, "h": 330, "title": "Gumiho", "credit": "Modern drawing, National Institute of Korean Language", "licence": "CC BY-SA 2.0 KR", "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/kr/", "url": "https://commons.wikimedia.org/wiki/File:KUMIHO.jpg"},
+    {"file": "art/gumiho-gusundol.jpg", "w": 856, "h": 900, "title": "Gusundol, a gumiho character", "credit": "구순돌, 2021", "licence": "CC BY 2.0", "licenceUrl": "https://creativecommons.org/licenses/by/2.0", "url": "https://commons.wikimedia.org/wiki/File:Gusundol.png"}
   ],
   "dokkaebi": [
     {"file": "art/dokkaebi.jpg", "w": 900, "h": 758, "title": "Tile with a landscape and a dokkaebi", "credit": "Baekje kingdom, Buyeo; National Museum of Korea", "licence": "KOGL Type 1", "licenceUrl": "http://www.kogl.or.kr/info/licenseType1.do", "url": "https://commons.wikimedia.org/wiki/File:%EC%82%B0%EC%88%98%EA%B7%80%EB%AC%B8%EC%A0%84.jpg"},
@@ -480,7 +481,8 @@ window.ART = {
     {"file": "m/20-2.jpg", "w": 650, "h": 375, "title": "The bat god on a painted Maya vessel from Chamá, Guatemala", "credit": "Maya painter; drawing in Eduard Seler, Codex Vaticanus No. 3773, 1902", "licence": "Public domain", "licenceUrl": "http://creativecommons.org/publicdomain/mark/1.0/", "url": "https://archive.org/details/bub_gb_5W16AAAAMAAJ"}
   ],
   "boitata": [
-    {"file": "art/boitata.jpg", "w": 900, "h": 654, "title": "Boitatá", "credit": "Modern drawing, The ponta cabeça, 2019", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "url": "https://commons.wikimedia.org/wiki/File:Boitat%C3%A1.jpg"}
+    {"file": "art/boitata.jpg", "w": 900, "h": 654, "title": "Boitatá", "credit": "Modern drawing, The ponta cabeça, 2019", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "url": "https://commons.wikimedia.org/wiki/File:Boitat%C3%A1.jpg"},
+    {"file": "art/boitata-symbol.jpg", "w": 636, "h": 900, "title": "Boitatá", "credit": "Eugenio Hansen, OFS, 2017", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "url": "https://commons.wikimedia.org/wiki/File:Boitat%C3%A1_.svg"}
   ],
   "vetala": [
     {"focus": "50% 45%", "file": "art/vetala.jpg", "w": 330, "h": 535, "title": "“The Baital disappeared through the darkness”, from Vikram and the Vampire", "credit": "Ernest Griset, 1870", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:RF_Burton_Vikram_and_the_Vampire_(1870)_Illustrated_by_Ernest_Griset_page165f.png"},
@@ -489,7 +491,8 @@ window.ART = {
     {"file": "m/28-3.jpg", "w": 471, "h": 900, "title": "Medieval statue of Vetal from Sarzora, Goa", "credit": "Archaeological Museum, Old Goa; photo Sailko, 2019", "licence": "CC BY 3.0", "licenceUrl": "https://creativecommons.org/licenses/by/3.0", "url": "https://commons.wikimedia.org/wiki/File:Vetal%2C_epoca_medievale%2C_da_sarzora%2C_goa.jpg"}
   ],
   "aswang": [
-    {"file": "art/aswang.jpg", "w": 330, "h": 429, "title": "A manananggal, one kind of aswang", "credit": "Modern drawing, Rodsan18, 2007", "licence": "CC BY 2.5", "licenceUrl": "https://creativecommons.org/licenses/by/2.5", "url": "https://commons.wikimedia.org/wiki/File:Manananggal_of_Philippine_Mythology_Commons.jpg"}
+    {"file": "art/aswang.jpg", "w": 330, "h": 429, "title": "A manananggal, one kind of aswang", "credit": "Modern drawing, Rodsan18, 2007", "licence": "CC BY 2.5", "licenceUrl": "https://creativecommons.org/licenses/by/2.5", "url": "https://commons.wikimedia.org/wiki/File:Manananggal_of_Philippine_Mythology_Commons.jpg"},
+    {"file": "art/aswang-common.jpg", "w": 526, "h": 526, "title": "An aswang in its common form", "credit": "H.M.Bec, 2017", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "url": "https://commons.wikimedia.org/wiki/File:Aswang,_common_form.jpg"}
   ],
   "penanggalan": [
     {"file": "art/penanggalan.jpg", "w": 679, "h": 900, "title": "Penanggalan and Langsuir, Malay models", "credit": "Photograph in W. W. Skeat, Malay Magic, 1900", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Penanggalan_and_Langsuir.png"},
@@ -500,7 +503,8 @@ window.ART = {
     {"file": "p/wendigo.jpg", "w": 832, "h": 624, "title": "Wendigo, painting", "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""}
   ],
   "chupacabra": [
-    {"file": "art/chupacabra.jpg", "w": 500, "h": 374, "title": "Chupacabra", "credit": "Modern drawing, Shalom, 2008", "licence": "CC BY-SA 3.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0", "url": "https://commons.wikimedia.org/wiki/File:Chupacabra.png"}
+    {"file": "art/chupacabra.jpg", "w": 500, "h": 374, "title": "Chupacabra", "credit": "Modern drawing, Shalom, 2008", "licence": "CC BY-SA 3.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0", "url": "https://commons.wikimedia.org/wiki/File:Chupacabra.png"},
+    {"file": "art/chupacabras.jpg", "w": 439, "h": 900, "title": "A Chupacabra", "credit": "LeCire, 2006", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Chupacabras.JPG"}
   ],
   "cadejo": [
     {"file": "art/cadejo.jpg", "w": 777, "h": 900, "title": "El Cadejo", "credit": "M. Orlando Callejas G., 2008", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Cadejo.JPG"},
@@ -745,7 +749,8 @@ window.ART = {
     {"file": "m/3-2.jpg", "w": 330, "h": 457, "title": "Raymond sees Melusine in her bath", "credit": "Woodcut, 1478", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Bookofmelusine.jpg"}
   ],
   "black-shuck": [
-    {"focus": "50% 97%", "file": "g/264.jpg", "w": 250, "h": 473, "title": "Title page of A Straunge and Terrible Wunder", "credit": "Abraham Fleming, 1577", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:A_Staunge_and_terrible_Wunder.jpg"}
+    {"focus": "50% 97%", "file": "g/264.jpg", "w": 250, "h": 473, "title": "Title page of A Straunge and Terrible Wunder", "credit": "Abraham Fleming, 1577", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:A_Staunge_and_terrible_Wunder.jpg"},
+    {"file": "art/black-shuck-weathervane.jpg", "w": 509, "h": 198, "title": "Black Shuck weathervane at Bungay", "credit": "Nbauers, 2018; weathervane maker unknown", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "url": "https://commons.wikimedia.org/wiki/File:Black_Shuck.png"}
   ],
   "loch-ness-monster": [
     {"file": "g/265.jpg", "w": 500, "h": 312, "title": "The monster as Arthur Grant described it", "credit": "Sketch, 1934", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Arthur_Grant_loch_ness_sketch.png"},
@@ -910,7 +915,8 @@ window.ART = {
     {"file": "m/13-1.jpg", "w": 900, "h": 653, "title": "The Piasa rock on the Mississippi", "credit": "Henry Lewis, 1857", "licence": "No known copyright restrictions", "licenceUrl": "https://www.flickr.com/commons/usage/", "url": "https://commons.wikimedia.org/wiki/File:Das_illustrirte_Mississippithal_-_dargestellt_in_80_nach_der_natur_aufgenommenen_ansichten_vom_wasserfalle_zu_St._Anthony_an_bis_zum_gulf_von_Mexico_(1857)_(14796906983).jpg"}
   ],
   "sasquatch": [
-    {"file": "g/350.jpg", "w": 500, "h": 435, "title": "Painted Rock, Tule River, California", "credit": "From Garrick Mallery, 1889", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Painted_Rock_Tulare_County.jpg"}
+    {"file": "g/350.jpg", "w": 500, "h": 435, "title": "Painted Rock, Tule River, California", "credit": "From Garrick Mallery, 1889", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Painted_Rock_Tulare_County.jpg"},
+    {"file": "art/sasquatch-festival.jpg", "w": 408, "h": 900, "title": "Bigfoot at Marion's Big Foot Festival", "credit": "FloridaNCgirl, 2024", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "url": "https://commons.wikimedia.org/wiki/File:Marion%27s_Big_Foot_Festival.jpg"}
   ],
   "tzitzimitl": [
     {"focus": "50% 8%", "file": "g/351.jpg", "w": 330, "h": 464, "title": "Tzitzimitl", "credit": "Codex Magliabechiano, 16th century", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Tzitzimitl.jpg"},
