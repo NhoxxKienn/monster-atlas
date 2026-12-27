@@ -10,7 +10,7 @@ const fail = (msg) => errors.push(msg);
 
 // The data files are plain browser scripts, so run them in a context with a fake window.
 const html = readFileSync(join(root, "index.html"), "utf8");
-const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
+const scripts = [...html.matchAll(/<script\b[^>]*\ssrc="([^"]+)"[^>]*>/g)].map((m) => m[1]);
 const sandbox = { console };
 sandbox.window = sandbox;
 vm.createContext(sandbox);
@@ -60,6 +60,9 @@ for (const m of MONSTERS) {
   ids.add(m.id);
   if (!/^[a-z0-9-]+$/.test(m.id ?? "")) fail(`bad monster id ${m.id}`);
   for (const k of required) if (!m[k] || (Array.isArray(m[k]) && !m[k].length)) fail(`${m.id}: missing ${k}`);
+  for (const k of required) if (k !== "story" && m[k] && typeof m[k] !== "string") fail(`${m.id}: ${k} must be a text`);
+  if (!Array.isArray(m.story) || m.story.some((x) => typeof x !== "string" || !x))
+    fail(`${m.id}: story must be a list of texts`);
   if (m.kind && !KINDS[m.kind]) fail(`${m.id}: unknown kind ${m.kind}`);
   if (!("age" in m) || (m.age !== null && !Number.isFinite(m.age))) fail(`${m.id}: age must be a number or null`);
 }
@@ -75,7 +78,14 @@ for (const [id, list] of Object.entries(ART)) {
     if (a.url && !/^https:\/\//.test(a.url)) fail(`${at}: url must be https`);
     if (a.licenceUrl && !/^https:\/\//.test(a.licenceUrl)) fail(`${at}: licenceUrl must be https`);
     if (!a.licence) fail(`${at}: missing licence`);
-    if (!a.file || a.file.startsWith("k/")) return;
+    if (!a.file) return;
+    if (a.file.startsWith("k/")) {
+      // Packed pictures: "k/3.js#0" is the first picture in k/3.js
+      const [pack] = a.file.split("#");
+      used.add(pack);
+      if (!existsSync(join(root, pack))) fail(`${at}: missing picture pack ${pack}`);
+      return;
+    }
     used.add(a.file);
     const path = join(root, a.file);
     if (!existsSync(path)) return fail(`${at}: missing file ${a.file}`);
