@@ -25,6 +25,8 @@ It is a plain website without a build step: open `index.html` in a browser. It i
 
 The scripts are plain scripts, not ES modules, so the site still works when `index.html` is opened from disk. They share one `Atlas` object, and the order of the `<script>` tags in `index.html` matters.
 
+See [Adding pictures to the atlas](docs/adding-pictures.md) for the image research, licensing, download, conversion, metadata and review workflow.
+
 ## Checks
 
 You need Node 20 or later. Run `npm ci` once, and `npx playwright install chromium` unless you set `CHROME_PATH` to an installed Chrome.
