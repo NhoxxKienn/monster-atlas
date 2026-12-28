@@ -566,7 +566,7 @@ window.ART = {
   ],
   "cherufe": [
     {"file": "p/cherufe-culture.jpg", "title": "Cherufe, after Chilean Lira Popular woodcuts", "w": 832, "h": 624, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""},
-    {"file": "p/cherufe.jpg", "title": "Cherufe, painting", "w": 832, "h": 624, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""}
+    {"file": "p/cherufe.jpg", "title": "Cherufe, painting", "w": 640, "h": 480, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""}
   ],
   "grootslang": [
     {"file": "p/grootslang-culture.jpg", "title": "Grootslang, after South African linocuts", "w": 832, "h": 624, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""},
