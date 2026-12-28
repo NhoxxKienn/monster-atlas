@@ -39,6 +39,7 @@ You need Node 20 or later. Run `npm ci` once, and `npx playwright install chromi
 | Command | What |
 | --- | --- |
 | `npm run format` / `npm run format:check` | Format, or check the format of, the code and CSS with Prettier. The data files in `data/` are left alone |
+| `npm run version` | Updates the `?v=` numbers in `index.html`. Run it after changing anything in `js/`, `css/`, `data/` or `fonts/fonts.css`, so that browsers do not mix old and new files |
 | `npm run validate` | Checks the data: unique ids, fields, types, that every picture exists and has the size given in `data/art.js`, covers, links, and pictures that nothing uses |
 | `npm run test:smoke` | Opens the site in a browser and tries search, filters, sorting, a monster page, the viewer, the gallery and the random button |
 | `npm run check` | All three |

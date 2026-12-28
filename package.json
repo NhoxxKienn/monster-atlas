@@ -8,6 +8,7 @@
   },
   "scripts": {
     "serve": "node tools/serve.mjs",
+    "version": "node tools/version.mjs",
     "validate": "node tools/validate.mjs",
     "test:smoke": "node tests/smoke.mjs",
     "format": "prettier --write .",

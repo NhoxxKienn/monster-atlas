@@ -24,7 +24,7 @@ Choose monsters with few entries in `data/art.js` first. Open the monster's entr
    - `licenceUrl` is required for CC licences.
    - `url` is the page of the picture, not the image file.
 5. **Keep the card covers right.** `data/covers.js` names pictures by their place in the list, counted from 0. If you put a picture before one that is used as a cover, raise that number. Leave prepared `cover.jpg` crops out of the sequence.
-6. Run `npm run check`, and look at the monster's page with `npm run serve`.
+6. Run `npm run version`, then `npm run check`, and look at the monster's page with `npm run serve`.
 
 In the pull request, list each picture with its source page, its licence, and how you know it is free.
 

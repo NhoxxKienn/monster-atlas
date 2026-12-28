@@ -11,4 +11,4 @@ This is a static site: there is no build step, and `index.html` must work from d
 
 ## Checks
 
-Run `npm ci` once, then `npm run check` before finishing. Set `CHROME_PATH` to an installed Chrome if Playwright's Chromium is unavailable. For artwork changes, also inspect the picture and the monster's page using `npm run serve`.
+Run `npm ci` once, then `npm run version` and `npm run check` before finishing. The first updates the `?v=` numbers in `index.html`, which stop browsers from mixing old and new files. Set `CHROME_PATH` to an installed Chrome if Playwright's Chromium is unavailable. For artwork changes, also inspect the picture and the monster's page using `npm run serve`.

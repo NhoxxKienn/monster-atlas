@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { withVersions } from "./version.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
@@ -12,7 +13,7 @@ const warn = (msg) => warnings.push(msg);
 
 // The data files are plain browser scripts, so run them in a context with a fake window.
 const html = readFileSync(join(root, "index.html"), "utf8");
-const scripts = [...html.matchAll(/<script\b[^>]*\ssrc="([^"]+)"[^>]*>/g)].map((m) => m[1]);
+const scripts = [...html.matchAll(/<script\b[^>]*\ssrc="([^"]+)"[^>]*>/g)].map((m) => m[1].split("?")[0]);
 const sandbox = { console, Atlas: {} };
 sandbox.window = sandbox;
 vm.createContext(sandbox);
@@ -27,6 +28,7 @@ const COVER = sandbox.COVER ?? {};
 const KINDS = sandbox.KINDS ?? {};
 
 for (const f of scripts) if (!existsSync(join(root, f))) fail(`index.html loads missing script ${f}`);
+if (withVersions(html) !== html) fail("index.html has old script or stylesheet versions, run: npm run version");
 
 const jpegSize = (file) => {
   const b = readFileSync(file);

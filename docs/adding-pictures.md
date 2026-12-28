@@ -125,6 +125,7 @@ Without an installed system Chrome, use:
 
 ```sh
 npm ci
+npm run version
 npx playwright install chromium
 npm run check
 ```
