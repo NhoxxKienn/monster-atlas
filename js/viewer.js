@@ -1,5 +1,5 @@
 (() => {
-  const { $, esc, M, pics, BLANK, unpack, credit } = Atlas;
+  const { $, esc, credit } = Atlas;
   // The viewer
   let set = [],
     now = 0;
@@ -11,15 +11,7 @@
   function turn(i) {
     now = (i + set.length) % set.length;
     const [m, x] = set[now];
-    if (x.file.startsWith('k/')) {
-      $('vi').src = BLANK;
-      unpack(x.file).then(
-        (u) => {
-          if (set[now][1] === x) $('vi').src = u;
-        },
-        () => {},
-      );
-    } else $('vi').src = x.file;
+    $('vi').src = x.src;
     $('vi').alt = x.title;
     $('vn').textContent = `${now + 1} of ${set.length}`;
     $('vt').innerHTML = `<a href="#${m.id}">${esc(m.name)}</a><br>${credit(x)}`;
