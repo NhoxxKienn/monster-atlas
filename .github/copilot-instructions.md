@@ -12,18 +12,18 @@ Choose monsters with few entries in `data/art.js` first. Open the monster's entr
    - It is a photo under CC BY or CC BY-SA, and the object in it is old. A photo of a modern sculpture or mural is not free, even if the photo is.
 
    If the rights are unclear, leave the picture out and say so in the pull request.
-3. **Download it as a JPEG**, at most 900 pixels on the longer side, into `images/<monster-id>/` as `<two-digit-list-position>-<short-name>.jpg`. Do not enlarge small pictures. Open the file and look at it before you go on.
+3. **Download it as a JPEG**, at most 900 pixels on the longer side, into `images/<monster-id>/` as `01.jpg`, `02.jpg`, etc. in list order. When inserting, renumber later files from highest to lowest first. Do not enlarge small pictures. Open the file and look at it before you go on.
 4. **Add it to the monster's list in `data/art.js`**, before the pictures credited "Made with AI":
 
    ```json
-   {"file": "images/kelpie/07-draper.jpg", "w": 900, "h": 601, "title": "The Kelpie", "credit": "Herbert James Draper, 1913", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Thekelpie_large.jpg"}
+   {"w": 900, "h": 601, "title": "The Kelpie", "credit": "Herbert James Draper, 1913", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Thekelpie_large.jpg"}
    ```
 
    - `w` and `h` are the real size of the file.
    - `credit` has the artist and the date, then the museum if known. For CC pictures it must also name the photographer: `photo Jane Doe`.
    - `licenceUrl` is required for CC licences.
    - `url` is the page of the picture, not the image file.
-5. **Keep the card covers right.** `data/covers.js` names pictures by their place in the list, counted from 0. If you put a picture before one that is used as a cover, raise that number.
+5. **Keep the card covers right.** `data/covers.js` names pictures by their place in the list, counted from 0. If you put a picture before one that is used as a cover, raise that number. Leave prepared `cover.jpg` crops out of the sequence.
 6. Run `npm run check`, and look at the monster's page with `npm run serve`.
 
 In the pull request, list each picture with its source page, its licence, and how you know it is free.

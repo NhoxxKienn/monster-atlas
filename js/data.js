@@ -1,8 +1,12 @@
 (() => {
-  // The data files are infrastructure. The catalogue is the only domain object the app reads from.
+  // Resolve positions before filtering or interleaving the gallery.
+  const art = {};
+  for (const [id, pictures] of Object.entries(window.ART || {})) {
+    art[id] = pictures.map((picture, index) => ({ ...picture, src: Atlas.artworkPath(id, index) }));
+  }
   const catalogue = new Atlas.MonsterCatalogue({
     monsters: window.MONSTERS,
-    art: window.ART || {},
+    art,
     links: window.LINKS,
     kinds: window.KINDS,
     covers: window.COVER,
