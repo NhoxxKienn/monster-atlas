@@ -1,5 +1,5 @@
 // Checks the data files and the pictures they point to. Run: npm run validate
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
@@ -101,7 +101,7 @@ for (const [id, c] of Object.entries(COVER)) {
   if (!ids.has(id)) fail(`COVER has unknown monster ${id}`);
   if (!ART[id]?.[c[0]]) fail(`COVER.${id}: picture ${c[0]} does not exist`);
   if (c.length < 2) {
-    const cut = `images/${id}/cover.jpg`;
+    const cut = `c/${id}.jpg`;
     used.add(cut);
     if (!existsSync(join(root, cut))) fail(`COVER.${id}: missing cut-out ${cut}`);
   } else if (c.length !== 4 || c.some((v) => typeof v !== "number"))
@@ -114,12 +114,12 @@ for (const [id, list] of Object.entries(LINKS)) {
 }
 
 // Every picture on disk should be used, or it is dead weight in the repository.
-const pictureFiles = (directory) =>
-  readdirSync(join(root, directory), { withFileTypes: true }).flatMap((entry) => {
-    const relative = `${directory}/${entry.name}`;
-    return entry.isDirectory() ? pictureFiles(relative) : [relative];
-  });
-for (const file of pictureFiles("images")) if (!used.has(file)) fail(`unused file ${file}`);
+for (const dir of ["art", "c", "g", "m", "p"]) {
+  for (const f of readdirSync(join(root, dir))) {
+    const rel = `${dir}/${f}`;
+    if (statSync(join(root, rel)).isFile() && !used.has(rel)) fail(`unused file ${rel}`);
+  }
+}
 
 if (warnings.length)
   console.warn(`${warnings.map((w) => `! ${w}`).join("\n")}\n\n${warnings.length} warning(s), not failing.\n`);

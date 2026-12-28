@@ -83,13 +83,13 @@ Confirm that the image opens and that it actually depicts the intended monster.
 
 ## 5. Prepare the project file
 
-The repository stores gallery images as JPEGs. Resize large images so the longest edge is no more than 900 pixels, preserve the original aspect ratio, and save a reasonable-quality JPEG in `images/<monster-id>/`.
+The repository stores gallery images as JPEGs. Resize large images so the longest edge is no more than 900 pixels, preserve the original aspect ratio, and save a reasonable-quality JPEG in `art/`.
 
 Examples of project naming:
 
-- `images/hydra/01-hercules-and-the-lernaean-hydra.jpg`
-- `images/medusa/02-head-of-medusa.jpg`
-- `images/cherufe/02-cherufe-painting.jpg`
+- `art/aswang-common.jpg`
+- `art/boitata-symbol.jpg`
+- `art/black-shuck-weathervane.jpg`
 
 Do not overwrite an existing image. Keep the original source untouched in a temporary location while checking the result. Record the final JPEG width and height exactly; `npm run validate` compares them with the metadata.
 
@@ -101,7 +101,7 @@ Add an entry to the monster's list in `data/art.js`:
 
 ```js
 {
-  "file": "images/example-monster/01-descriptive-title.jpg",
+  "file": "art/example-monster.jpg",
   "w": 600,
   "h": 900,
   "title": "Descriptive image title",

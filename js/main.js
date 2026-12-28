@@ -1,10 +1,10 @@
 (() => {
-  const { $, catalogue, show, hang, draw } = Atlas;
+  const { $, M, show, hang, draw } = Atlas;
   let at = 0,
     was = false;
   function route(first) {
     const h = location.hash.slice(1),
-      m = catalogue.find(h),
+      m = M.find((x) => x.id === h),
       g = h === 'gallery';
     if ((m || g) && !was) at = scrollY;
     if ($('view').open) $('view').close();
@@ -26,7 +26,9 @@
     was = !!m || g;
   }
   $('any').onclick = () => {
-    const m = catalogue.randomOtherThan(location.hash.slice(1));
+    let m;
+    do m = M[(Math.random() * M.length) | 0];
+    while ('#' + m.id === location.hash);
     location.hash = m.id;
   };
   addEventListener('hashchange', route);

@@ -12,11 +12,11 @@ Choose monsters with few entries in `data/art.js` first. Open the monster's entr
    - It is a photo under CC BY or CC BY-SA, and the object in it is old. A photo of a modern sculpture or mural is not free, even if the photo is.
 
    If the rights are unclear, leave the picture out and say so in the pull request.
-3. **Download it as a JPEG**, at most 900 pixels on the longer side, into `images/<monster-id>/` as `<two-digit-list-position>-<short-name>.jpg`. Do not enlarge small pictures. Open the file and look at it before you go on.
+3. **Download it as a JPEG**, at most 900 pixels on the longer side, into `g/` as `<monster-id>-<short-name>.jpg`. Do not enlarge small pictures. Open the file and look at it before you go on.
 4. **Add it to the monster's list in `data/art.js`**, before the pictures credited "Made with AI":
 
    ```json
-   {"file": "images/kelpie/07-draper.jpg", "w": 900, "h": 601, "title": "The Kelpie", "credit": "Herbert James Draper, 1913", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Thekelpie_large.jpg"}
+   {"file": "g/kelpie-draper.jpg", "w": 900, "h": 601, "title": "The Kelpie", "credit": "Herbert James Draper, 1913", "licence": "Public domain", "licenceUrl": "", "url": "https://commons.wikimedia.org/wiki/File:Thekelpie_large.jpg"}
    ```
 
    - `w` and `h` are the real size of the file.
