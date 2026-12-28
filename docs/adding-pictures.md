@@ -85,11 +85,11 @@ Confirm that the image opens and that it actually depicts the intended monster.
 
 The repository stores gallery images as JPEGs. Resize large images so the longest edge is no more than 900 pixels, preserve the original aspect ratio, and save a reasonable-quality JPEG in `images/<monster-id>/`.
 
-Examples of project naming:
+Name JPEGs by their position in the monster's `data/art.js` list, starting at `01.jpg`. For example, `ART.hydra[0]` uses `images/hydra/01.jpg` and `ART.hydra[1]` uses `images/hydra/02.jpg`. Do not put a filename in the metadata.
 
-- `images/hydra/01-hercules-and-the-lernaean-hydra.jpg`
-- `images/medusa/02-head-of-medusa.jpg`
-- `images/cherufe/02-cherufe-painting.jpg`
+Insert new artwork before pictures credited "Made with AI". To insert at position 2 in a list of three, move `03.jpg` to `04.jpg` first, then `02.jpg` to `03.jpg`, and save the new picture as `02.jpg`. For swaps, use a temporary filename to avoid overwriting either picture. Move the metadata with its picture. Direct image links follow the position, not the artwork.
+
+Cover indices in `data/covers.js` start at **zero**. If a cover picture moves from `02.jpg` to `03.jpg`, change its index from `1` to `2`. A four-value cover uses CSS to crop the numbered picture. A one-value cover uses a separate `cover.jpg` in the same folder; never include that crop in the numbered sequence.
 
 Do not overwrite an existing image. Keep the original source untouched in a temporary location while checking the result. Record the final JPEG width and height exactly; `npm run validate` compares them with the metadata.
 
@@ -101,7 +101,6 @@ Add an entry to the monster's list in `data/art.js`:
 
 ```js
 {
-  "file": "images/example-monster/01-descriptive-title.jpg",
   "w": 600,
   "h": 900,
   "title": "Descriptive image title",
@@ -134,7 +133,7 @@ Then review the diff:
 
 - `npm run validate` recognizes every file and its dimensions.
 - The smoke test opens the gallery without failed requests.
-- Every new file is referenced by `data/art.js`.
+- Every numbered JPEG matches its list entry and credit. Validation flags missing or extra files, but cannot detect swapped images of the same dimensions.
 - No metadata field points to a mirror instead of the original source page.
 - The image count for each intended monster increased.
 - The licence terms and attribution are visible and complete.
