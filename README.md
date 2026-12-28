@@ -16,19 +16,14 @@ It is a plain website without a build step: open `index.html` in a browser. It i
 | `data/links.js` | The "Read more" links |
 | `data/art.js` | The list of pictures, with artist, licence and source |
 | `data/covers.js`, `data/kinds.js`, `data/emblems.js` | Card covers, the types of monster, and the emblems shown when there is no picture |
-| `images/<monster-id>/` | Pictures numbered `01.jpg`, `02.jpg`, etc. in `data/art.js` list order; `cover.jpg` is a separate prepared card crop |
-| `js/artwork-path.js` | Shared naming rule for the site and validator |
-| `js/util.js`, `js/domain.js` | Small helpers, and the catalogue domain model |
-| `js/data.js` | The adapter from the data files to the catalogue |
+| `js/util.js`, `js/data.js` | Small helpers, and the one place the data is read |
 | `js/images.js` | Picture loading, cards' pictures and credits |
 | `js/catalogue.js` | Search, filters, the list and the page of one monster |
 | `js/gallery.js`, `js/viewer.js` | The gallery and the picture viewer |
 | `js/hero.js` | The Hydra drawing on the home page |
 | `js/main.js` | Routing by the `#` in the address, and start-up |
 
-The scripts are plain scripts, not ES modules, so the site still works when `index.html` is opened from disk. They share one `Atlas` object, and the order of the `<script>` tags in `index.html` matters. UI scripts use the `MonsterCatalogue` domain model rather than reading the raw data files.
-
-Artwork entries do not store filenames. For example, `ART.cherufe[1]` uses `images/cherufe/02.jpg`. When inserting or reordering pictures, [renumber the JPEGs and update cover indices](docs/adding-pictures.md#5-prepare-the-project-file) so each picture keeps its credit.
+The scripts are plain scripts, not ES modules, so the site still works when `index.html` is opened from disk. They share one `Atlas` object, and the order of the `<script>` tags in `index.html` matters.
 
 See [Adding pictures to the atlas](docs/adding-pictures.md) for the image research, licensing, download, conversion, metadata and review workflow.
 
