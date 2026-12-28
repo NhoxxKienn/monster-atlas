@@ -566,8 +566,7 @@ window.ART = {
   ],
   "cherufe": [
     {"title": "Cherufe, after Chilean Lira Popular woodcuts", "w": 832, "h": 624, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""},
-    {"title": "Cherufe, painting", "w": 640, "h": 480, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""},
-    {"title": "Cherufe, earlier painting", "w": 832, "h": 624, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""}
+    {"title": "Cherufe, painting", "w": 640, "h": 480, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""}
   ],
   "grootslang": [
     {"title": "Grootslang, after South African linocuts", "w": 832, "h": 624, "credit": "Made with AI", "licence": "", "licenceUrl": "", "url": ""},
