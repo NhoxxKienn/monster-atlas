@@ -1,5 +1,5 @@
 (() => {
-  const { $, esc, catalogue, many, thumbnail, card } = Atlas;
+  const { $, esc, catalogue, many, src, card } = Atlas;
   // The gallery: one picture of every monster comes first, then the second of each, and so on.
   let wall = [];
   function hang() {
@@ -18,7 +18,7 @@
     $('wall').innerHTML = wall
       .map(
         ([m, x], j) =>
-          `<button class="zoom" type="button" data-p="${j}" style="--r:${(x.w / x.h).toFixed(3)}">${thumbnail(x)}<span>${esc(m.name)}</span></button>`,
+          `<button class="zoom" type="button" data-p="${j}" style="--r:${(x.w / x.h).toFixed(3)}"><img loading="lazy" ${src(x.file)} alt="${esc(x.title)}"><span>${esc(m.name)}</span></button>`,
       )
       .join('');
     $('gcount').textContent = wall.length === 1 ? '1 picture' : wall.length + ' pictures';

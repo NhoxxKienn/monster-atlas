@@ -1,5 +1,5 @@
 (() => {
-  const { $, esc, many, catalogue, thumbnail, plate, credit } = Atlas;
+  const { $, esc, many, catalogue, src, plate, credit } = Atlas;
   const card = (m, t) =>
     `<a class="card" href="#${esc(m.id)}">${plate(m)}<h3>${esc(m.name)}</h3><p>${esc(typeof t === 'string' ? t : $('sort').value === 'old' ? m.source : m.culture)}</p></a>`;
   let region = '';
@@ -40,7 +40,7 @@
           ? `<div class="more">${P.slice(1)
               .map(
                 (x, j) =>
-                  `<button class="zoom" type="button" data-p="${j + 1}" aria-label="Enlarge: ${esc(x.title)}">${thumbnail(x, '')}</button>`,
+                  `<button class="zoom" type="button" data-p="${j + 1}" aria-label="Enlarge: ${esc(x.title)}"><img loading="lazy" ${src(x.file)} alt=""></button>`,
               )
               .join('')}</div>`
           : ''
