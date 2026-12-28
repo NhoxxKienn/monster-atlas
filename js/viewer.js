@@ -1,5 +1,5 @@
 (() => {
-  const { $, esc, M, pics, BLANK, unpack, credit } = Atlas;
+  const { $, esc, BLANK, unpack, credit } = Atlas;
   // The viewer
   let set = [],
     now = 0;

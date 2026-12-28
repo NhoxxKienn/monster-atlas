@@ -1,5 +1,5 @@
 (() => {
-  const { esc, M, KINDS, COVER, EMBLEM, pics } = Atlas;
+  const { esc, catalogue } = Atlas;
   // Some pictures share a file, "k/3.js#0" is the first in k/3.js. They load when they come near the screen.
   const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
     PACK = (window.PACK = {}),
@@ -38,14 +38,14 @@
     }
   }).observe(document.body, { childList: true, subtree: true });
   const plate = (m, big) => {
-    const P = pics(m),
-      c = (!big && COVER[m.id]) || [0],
+    const P = catalogue.picturesFor(m),
+      c = (!big && catalogue.covers[m.id]) || [0],
       a = P[c[0]],
-      i = M.indexOf(m),
-      cut = !big && COVER[m.id] && c.length < 2;
+      i = catalogue.monsters.indexOf(m),
+      cut = !big && catalogue.covers[m.id] && c.length < 2;
     return a
-      ? `<div class="plate ${big ? 'pic' : ''}"><img ${big ? '' : 'loading="lazy"'} ${src(cut ? `c/${m.id}.jpg` : a.file)} alt="${esc(a.title)}"${c[1] ? ` class="crop" style="width:${c[1]}%;left:${c[2]}%;top:${c[3]}%"` : !big && !cut && a.focus ? ` style="object-position:${esc(a.focus)}"` : ''}></div>`
-      : `<div class="plate ${['', 'b', 'c'][i % 3]}"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">${EMBLEM[m.kind]}</svg></div>`;
+      ? `<div class="plate ${big ? 'pic' : ''}"><img ${big ? '' : 'loading="lazy"'} ${src(cut ? `images/${m.id}/cover.jpg` : a.file)} alt="${esc(a.title)}"${c[1] ? ` class="crop" style="width:${c[1]}%;left:${c[2]}%;top:${c[3]}%"` : !big && !cut && a.focus ? ` style="object-position:${esc(a.focus)}"` : ''}></div>`
+      : `<div class="plate ${['', 'b', 'c'][i % 3]}"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">${catalogue.emblems[m.kind]}</svg></div>`;
   };
   const credit = (a) =>
     `${esc(a.title)}. ${esc(a.credit)}.${!a.licence ? '' : a.licenceUrl ? ` <a href="${esc(a.licenceUrl)}">${esc(a.licence)}</a>.` : ` ${esc(a.licence)}.`}${a.url ? ` <a href="${esc(a.url)}">Source</a>` : ''}`;
