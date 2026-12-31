@@ -543,6 +543,24 @@ dd {
   font-size: 26px;
   margin-bottom: 18px;
 }
+.related {
+  margin-top: 44px;
+}
+#one .related h2 {
+  margin-bottom: 6px;
+}
+.related > p {
+  color: var(--soft);
+  max-width: 62ch;
+  margin-bottom: 18px;
+}
+.card .why {
+  color: var(--ink);
+  margin-top: 6px;
+}
+.why b {
+  color: var(--red);
+}
 footer {
   background: var(--black);
   color: var(--bone);

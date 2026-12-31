@@ -14,6 +14,7 @@ It is a plain website without a build step: open `index.html` in a browser. It i
 | `css/styles.css` | All styles (`fonts/fonts.css` has the fonts) |
 | `data/monsters-1.js`, `data/monsters-2.js` | The texts about the monsters |
 | `data/links.js` | The "Read more" links |
+| `data/related.js` | The "Related monsters": pairs with a reason, shown on both pages. `kin` is a real link in the myths, `alike` only a resemblance |
 | `data/art.js` | The list of pictures, with artist, licence and source |
 | `data/covers.js`, `data/kinds.js`, `data/emblems.js` | Card covers, the types of monster, and the emblems shown when there is no picture |
 | `images/<monster-id>/` | Pictures numbered `01.jpg`, `02.jpg`, etc. in `data/art.js` list order; `cover.jpg` is a separate prepared card crop |
