@@ -66,11 +66,11 @@ try {
     assert.deepEqual(names, [...names].sort(new Intl.Collator("en").compare));
   });
 
-  await step("prepared covers and CSS crops stay separate from detail pictures", async () => {
+  await step("cards show the small card picture, not a full one", async () => {
     const prepared = page.locator('#grid a[href="#koschei"]');
-    assert.equal(await prepared.locator("img").getAttribute("src"), "images/koschei/cover.jpg");
-    const crop = page.locator('#grid a[href="#cherufe"] img.crop');
-    assert.equal(await crop.getAttribute("src"), "images/cherufe/02.jpg");
+    assert.equal(await prepared.locator("img").getAttribute("src"), "images/koschei/card.jpg");
+    const sources = await page.locator("#grid img").evaluateAll((all) => all.map((img) => img.getAttribute("src")));
+    assert.ok(sources.every((src) => src.endsWith("/card.jpg")));
     await prepared.click();
     await page.locator("#one h1").waitFor();
     assert.equal(await page.locator("#one figure img").getAttribute("src"), "images/koschei/01.jpg");

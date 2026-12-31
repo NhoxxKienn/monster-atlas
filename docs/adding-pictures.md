@@ -89,7 +89,7 @@ Name JPEGs by their position in the monster's `data/art.js` list, starting at `0
 
 Insert new artwork before pictures credited "Made with AI". To insert at position 2 in a list of three, move `03.jpg` to `04.jpg` first, then `02.jpg` to `03.jpg`, and save the new picture as `02.jpg`. For swaps, use a temporary filename to avoid overwriting either picture. Move the metadata with its picture. Direct image links follow the position, not the artwork.
 
-Cover indices in `data/covers.js` start at **zero**. If a cover picture moves from `02.jpg` to `03.jpg`, change its index from `1` to `2`. A four-value cover uses CSS to crop the numbered picture. A one-value cover uses a separate `cover.jpg` in the same folder; never include that crop in the numbered sequence.
+Cover indices in `data/covers.js` start at **zero**. If a cover picture moves from `02.jpg` to `03.jpg`, change its index from `1` to `2`. A four-value cover is a crop of the numbered picture. A one-value cover uses a separate `cover.jpg` in the same folder; never include that crop in the numbered sequence. Then run `npm run cards`, which makes the small `card.jpg` that the site shows.
 
 Do not overwrite an existing image. Keep the original source untouched in a temporary location while checking the result. Record the final JPEG width and height exactly; `npm run validate` compares them with the metadata.
 
@@ -125,8 +125,9 @@ Without an installed system Chrome, use:
 
 ```sh
 npm ci
-npm run version
 npx playwright install chromium
+npm run cards
+npm run version
 npm run check
 ```
 
