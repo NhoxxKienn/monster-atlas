@@ -38,10 +38,12 @@ for (const part of ["index.html", "css", "data", "fonts", "js"]) {
 // Packs follow the order of the catalogue, so that neighbours on the screen come together.
 const cards = [];
 const pictures = [];
+const coverAliases = [];
 for (const { id } of sandbox.MONSTERS) {
   const folder = join(root, "images", id);
   const files = existsSync(folder) ? readdirSync(folder).sort() : [];
   const card = files.includes("card.jpg");
+  if (card && files.includes("cover.jpg")) coverAliases.push(id);
   for (const file of files) {
     if (file === "card.jpg") cards.push(`images/${id}/${file}`);
     // Cards are made from cover.jpg, so the page needs only one of the two.
@@ -60,6 +62,7 @@ const pack = (kind, paths, size) => {
 };
 pack("cards", cards, CARDS);
 pack("pictures", pictures, PICTURES);
+for (const id of coverAliases) places[`images/${id}/cover.jpg`] = places[`images/${id}/card.jpg`];
 
 // The loader stands in for packed pictures with an empty one that names them, and fills them in near the screen.
 const loader = (places) => {
@@ -98,14 +101,21 @@ const loader = (places) => {
     { rootMargin: "600px" },
   );
   const watch = (img) => {
-    if (!img.getAttribute("src")?.startsWith(BLANK)) return;
     near.unobserve(img);
-    near.observe(img);
+    if (img.isConnected && img.getAttribute("src")?.startsWith(BLANK)) near.observe(img);
+  };
+  const imagesIn = (node, fn) => {
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    if (node.matches("img")) fn(node);
+    node.querySelectorAll("img").forEach(fn);
   };
   new MutationObserver((changes) => {
+    for (const { removedNodes } of changes) {
+      for (const node of removedNodes) imagesIn(node, (img) => near.unobserve(img));
+    }
     for (const { type, target, addedNodes } of changes) {
       if (type === "attributes") watch(target);
-      for (const node of addedNodes) if (node.querySelectorAll) node.querySelectorAll("img").forEach(watch);
+      for (const node of addedNodes) imagesIn(node, watch);
     }
   }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
 };
