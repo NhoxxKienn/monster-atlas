@@ -14,8 +14,12 @@
     const prepared = cover?.length === 1;
     const src = prepared ? artworkPath(m.id, 'cover') : picture.src;
     let style = '';
-    if (width) style = ` class="crop" style="width:${width}%;left:${left}%;top:${top}%"`;
-    else if (!big && !prepared && picture.focus) style = ` style="object-position:${esc(picture.focus)}"`;
+    // The size is known beforehand, so the text below does not jump when the picture arrives.
+    if (big) {
+      const { w, h } = picture;
+      style = ` width="${w}" height="${h}" style="width:min(${w}px,${((80 * w) / h).toFixed(2)}vh);aspect-ratio:${w}/${h}"`;
+    } else if (width) style = ` class="crop" style="width:${width}%;left:${left}%;top:${top}%"`;
+    else if (!prepared && picture.focus) style = ` style="object-position:${esc(picture.focus)}"`;
     return `<div class="plate ${big ? 'pic' : ''}"><img ${big ? '' : 'loading="lazy"'} src="${esc(src)}" alt="${esc(picture.title)}"${style}></div>`;
   };
   const credit = (a) =>

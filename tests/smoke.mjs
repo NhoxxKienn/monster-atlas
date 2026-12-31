@@ -95,6 +95,24 @@ try {
     await page.locator("#list").waitFor({ state: "visible" });
   });
 
+  await step("the back button closes the viewer, and its link opens the monster", async () => {
+    await page.goto(`${base}#hydra`);
+    await page.locator("#one .zoom").first().click();
+    await page.locator("#view[open]").waitFor();
+    await page.goBack();
+    await page.locator("#view").waitFor({ state: "hidden" });
+    assert.equal(new URL(page.url()).hash, "#hydra");
+    await page.goto(`${base}#gallery`);
+    await page.selectOption("#gshow", "all");
+    await page.locator("#wall .zoom").first().click();
+    await page.locator("#vt a").first().click();
+    await page.locator("#one h1").waitFor();
+    assert.equal(await page.locator("#view[open]").count(), 0);
+    await page.goBack();
+    await page.locator("#gal").waitFor({ state: "visible" });
+    await page.selectOption("#gshow", "");
+  });
+
   await step("gallery filters", async () => {
     await page.goto(`${base}#gallery`);
     await page.locator("#gal h1").waitFor();
