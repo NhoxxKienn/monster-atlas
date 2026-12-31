@@ -4,6 +4,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { withVersions } from "./version.mjs";
+import { cardFingerprints, cardPlans } from "./cards.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
@@ -109,6 +110,14 @@ for (const [id, c] of Object.entries(COVER)) {
     if (!existsSync(join(root, cut))) fail(`COVER.${id}: missing cut-out ${cut}`);
   } else if (c.length !== 4 || c.some((v) => typeof v !== "number"))
     fail(`COVER.${id}: needs [picture, width, left, top]`);
+}
+
+const cards = cardFingerprints();
+for (const { id, fingerprint } of cardPlans({ ART, COVER, artworkPath })) {
+  const card = artworkPath(id, "card");
+  used.add(card);
+  if (!existsSync(join(root, card)) || cards[id] !== fingerprint)
+    fail(`${id}: ${card} is out of date, run: npm run cards`);
 }
 
 for (const [id, list] of Object.entries(LINKS)) {
