@@ -1,9 +1,15 @@
 // Browser smoke test: loads the site and uses its main features. Run: npm run test:smoke
 // Set CHROME_PATH to use an installed Chrome instead of Playwright's Chromium.
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { serve } from "../tools/serve.mjs";
 
+const root = fileURLToPath(new URL("..", import.meta.url));
 const server = await serve();
 const base = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
@@ -164,6 +170,86 @@ try {
     await page.locator("#one").waitFor({ state: "visible" });
     await page.goto(`${base}#nonsense`);
     await page.locator("#list").waitFor({ state: "visible" });
+  });
+
+  await step("private export loads card aliases and releases removed images", async () => {
+    const temp = mkdtempSync(join(tmpdir(), "monster-atlas-"));
+    const fixture = join(temp, "source");
+    const output = join(temp, "output");
+    let privatePage;
+    try {
+      mkdirSync(join(fixture, "tools"), { recursive: true });
+      mkdirSync(join(fixture, "images", "koschei"), { recursive: true });
+      for (const part of ["index.html", "css", "data", "fonts", "js", "tools/private-site.mjs"]) {
+        cpSync(join(root, part), join(fixture, part), { recursive: true });
+      }
+      for (const name of ["cover.jpg", "card.jpg"]) {
+        cpSync(join(root, "images", "koschei", "cover.jpg"), join(fixture, "images", "koschei", name));
+      }
+      execFileSync(process.execPath, [join(fixture, "tools", "private-site.mjs"), output]);
+      privatePage = await browser.newPage();
+      await privatePage.addInitScript(() => {
+        window.IntersectionObserver = class {
+          constructor(callback) {
+            this.callback = callback;
+            this.targets = new Set();
+            window.testObserver = this;
+          }
+          observe(target) {
+            this.targets.add(target);
+          }
+          unobserve(target) {
+            this.targets.delete(target);
+          }
+          intersect(target) {
+            this.callback([{ target, isIntersecting: true }]);
+          }
+        };
+      });
+      await privatePage.goto(pathToFileURL(join(output, "index.html")).href);
+      const card = privatePage.locator('#grid a[href="#koschei"] img');
+      await card.waitFor({ state: "attached" });
+      assert.match(await card.getAttribute("src"), /^data:image\/gif;.*#images\/koschei\/card\.jpg$/);
+      const alias = await privatePage.evaluate(() => Atlas.artworkPath("koschei", "cover"));
+      assert.match(alias, /^data:image\/gif;.*#images\/koschei\/cover\.jpg$/);
+      // Ask for the cover, so that this also proves the alias loads the packed card.
+      await card.evaluate((img, alias) => {
+        img.src = alias;
+        img.loading = "eager";
+        window.testObserver.intersect(img);
+      }, alias);
+      await privatePage.waitForFunction(() => {
+        const img = document.querySelector('#grid a[href="#koschei"] img');
+        return img.src.startsWith("data:image/jpeg;base64,") && img.complete && img.naturalWidth > 0;
+      });
+
+      const cleaned = await privatePage.evaluate(async () => {
+        const observer = window.testObserver;
+        const src = Atlas.artworkPath("koschei", "cover");
+        const direct = document.createElement("img");
+        const container = document.createElement("div");
+        const nested = document.createElement("img");
+        direct.src = nested.src = src;
+        container.append(nested);
+        document.body.append(direct, container);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        const watched = observer.targets.has(direct) && observer.targets.has(nested);
+        direct.remove();
+        container.remove();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        const removed = !observer.targets.has(direct) && !observer.targets.has(nested);
+        document.body.append(container);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        const reattached = observer.targets.has(nested);
+        nested.src = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        return watched && removed && reattached && !observer.targets.has(nested);
+      });
+      assert.equal(cleaned, true);
+    } finally {
+      if (privatePage) await privatePage.close();
+      rmSync(temp, { recursive: true, force: true });
+    }
   });
 
   await step("no errors or failed requests", async () => assert.deepEqual(problems, []));

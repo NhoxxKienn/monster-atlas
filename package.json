@@ -10,6 +10,7 @@
     "serve": "node tools/serve.mjs",
     "cards": "node tools/cards.mjs",
     "version": "node tools/version.mjs",
+    "private-site": "node tools/private-site.mjs",
     "validate": "node tools/validate.mjs",
     "test:smoke": "node tests/smoke.mjs",
     "format": "prettier --write .",
