@@ -25,6 +25,7 @@ const { artworkPath } = sandbox.Atlas;
 const MONSTERS = sandbox.MONSTERS ?? [];
 const ART = sandbox.ART ?? {};
 const LINKS = sandbox.LINKS ?? {};
+const RELATED = sandbox.RELATED ?? [];
 const COVER = sandbox.COVER ?? {};
 const KINDS = sandbox.KINDS ?? {};
 
@@ -125,6 +126,21 @@ for (const [id, list] of Object.entries(LINKS)) {
   for (const [t, u] of list) if (!t || !/^https?:\/\//.test(u)) fail(`LINKS.${id}: bad link ${t} ${u}`);
 }
 
+const pairs = new Set();
+const linked = new Set();
+for (const [type, a, b, why, ...rest] of RELATED) {
+  const at = `RELATED ${a} and ${b}`;
+  for (const id of [a, b]) if (!ids.has(id)) fail(`${at}: unknown monster ${id}`);
+  if (!["kin", "alike"].includes(type)) fail(`${at}: type must be kin or alike`);
+  if (a === b) fail(`${at}: a monster cannot be related to itself`);
+  if (!why || typeof why !== "string" || rest.length) fail(`${at}: needs [type, id, id, why]`);
+  const pair = [a, b].sort().join(" ");
+  if (pairs.has(pair)) fail(`${at}: listed twice`);
+  pairs.add(pair);
+  linked.add(a).add(b);
+}
+for (const id of ids) if (!linked.has(id)) warn(`${id}: no related monsters`);
+
 // Every picture on disk should be used, or it is dead weight in the repository.
 const pictureFiles = (directory) =>
   readdirSync(join(root, directory), { withFileTypes: true }).flatMap((entry) => {
@@ -141,5 +157,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `OK: ${MONSTERS.length} monsters, ${Object.values(ART).flat().length} pictures, ${Object.keys(COVER).length} covers, ${Object.keys(LINKS).length} link lists.`,
+  `OK: ${MONSTERS.length} monsters, ${Object.values(ART).flat().length} pictures, ${Object.keys(COVER).length} covers, ${Object.keys(LINKS).length} link lists, ${RELATED.length} related pairs.`,
 );

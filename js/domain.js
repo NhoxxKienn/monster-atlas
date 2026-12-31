@@ -2,12 +2,13 @@
   const { fold } = Atlas;
 
   class MonsterCatalogue {
-    constructor({ monsters, art, links, kinds, covers, emblems }) {
+    constructor({ monsters, art, links, related, kinds, covers, emblems }) {
       this.monsters = monsters;
       this.kinds = kinds;
       this.regions = [...new Set(monsters.map((monster) => monster.region))];
       this.art = art;
       this.links = links;
+      this.related = related;
       this.covers = covers;
       this.emblems = emblems;
       this.byId = new Map(monsters.map((monster) => [monster.id, monster]));
@@ -77,9 +78,19 @@
       };
     }
 
-    relatedTo(monster, limit = 4) {
+    // Pairs work both ways. Real kin come first, then lookalikes.
+    relatedTo(monster) {
+      return this.related
+        .filter(([, a, b]) => a === monster.id || b === monster.id)
+        .map(([type, a, b, why]) => ({ type, why, monster: this.find(a === monster.id ? b : a) }))
+        .sort((a, b) => Number(b.type === 'kin') - Number(a.type === 'kin'));
+    }
+
+    sameRegionAs(monster, { except = [], limit = 4 } = {}) {
       return this.monsters
-        .filter((candidate) => candidate !== monster && candidate.region === monster.region)
+        .filter(
+          (candidate) => candidate !== monster && candidate.region === monster.region && !except.includes(candidate),
+        )
         .sort((a, b) => Number(b.kind === monster.kind) - Number(a.kind === monster.kind))
         .slice(0, limit);
     }

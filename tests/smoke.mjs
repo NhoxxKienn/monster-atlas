@@ -78,6 +78,20 @@ try {
     await page.locator("#list").waitFor({ state: "visible" });
   });
 
+  await step("related monsters link both ways", async () => {
+    await page.goto(`${base}#hydra`);
+    const kin = page.locator('#one .related a[href="#typhon"]');
+    assert.match(await kin.locator(".why").textContent(), /^Kin Typhon is/);
+    assert.match(await page.locator("#one .related .why").last().textContent(), /^Lookalike /);
+    const related = await page.locator("#one .related .card h3").allTextContents();
+    const nearby = await page.locator("#one > .grid .card h3").allTextContents();
+    assert.equal(nearby.length, 4);
+    assert.ok(!nearby.some((name) => related.includes(name)), "no monster is shown twice");
+    await kin.click();
+    await page.locator('#one .related a[href="#hydra"]').waitFor();
+    assert.equal(await page.locator("#one h1").textContent(), "Typhon");
+  });
+
   await step("monster page, picture viewer, back to the list", async () => {
     await page.goto(`${base}#hydra`);
     await page.locator("#one h1").waitFor();

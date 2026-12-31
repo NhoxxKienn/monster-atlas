@@ -8,6 +8,7 @@
     monsters: window.MONSTERS,
     art,
     links: window.LINKS,
+    related: window.RELATED,
     kinds: window.KINDS,
     covers: window.COVER,
     emblems: window.EMBLEM,
