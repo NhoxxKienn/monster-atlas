@@ -207,13 +207,17 @@ try {
         };
       });
       await privatePage.goto(pathToFileURL(join(output, "index.html")).href);
-      const cover = privatePage.locator('#grid a[href="#koschei"] img');
-      await cover.waitFor({ state: "attached" });
-      assert.match(await cover.getAttribute("src"), /^data:image\/gif;.*#images\/koschei\/cover\.jpg$/);
-      await cover.evaluate((img) => {
+      const card = privatePage.locator('#grid a[href="#koschei"] img');
+      await card.waitFor({ state: "attached" });
+      assert.match(await card.getAttribute("src"), /^data:image\/gif;.*#images\/koschei\/card\.jpg$/);
+      const alias = await privatePage.evaluate(() => Atlas.artworkPath("koschei", "cover"));
+      assert.match(alias, /^data:image\/gif;.*#images\/koschei\/cover\.jpg$/);
+      // Ask for the cover, so that this also proves the alias loads the packed card.
+      await card.evaluate((img, alias) => {
+        img.src = alias;
         img.loading = "eager";
         window.testObserver.intersect(img);
-      });
+      }, alias);
       await privatePage.waitForFunction(() => {
         const img = document.querySelector('#grid a[href="#koschei"] img');
         return img.src.startsWith("data:image/jpeg;base64,") && img.complete && img.naturalWidth > 0;
