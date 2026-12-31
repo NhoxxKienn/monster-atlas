@@ -2,6 +2,8 @@
 
 This is a static site: there is no build step, and `index.html` must work from disk as well as GitHub Pages. Scripts are plain scripts sharing `Atlas`; their order in `index.html` matters. See `README.md` for the layout.
 
+This repository is the only original of the site. The private copy on claude.ai is generated from it by `tools/private-site.mjs`; never edit that copy or copy its files back here.
+
 ## Artwork
 
 - Follow `.github/copilot-instructions.md` for artwork selection, rights checks, metadata, network requests and PR attribution. `docs/adding-pictures.md` has the detailed workflow; where it differs, follow the stricter agent instructions.

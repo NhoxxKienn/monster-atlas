@@ -32,6 +32,10 @@ Artwork entries do not store filenames. For example, `ART.cherufe[1]` uses `imag
 
 See [Adding pictures to the atlas](docs/adding-pictures.md) for the image research, licensing, download, conversion, metadata and review workflow.
 
+## Where to change things
+
+This repository is the only original. Texts, pictures, credits and code are changed here. The private page on claude.ai is made from it with `npm run private-site`, and is never edited itself.
+
 ## Checks
 
 You need Node 20 or later. Run `npm ci` once, and `npx playwright install chromium` unless you set `CHROME_PATH` to an installed Chrome.
@@ -43,6 +47,7 @@ You need Node 20 or later. Run `npm ci` once, and `npx playwright install chromi
 | `npm run validate` | Checks the data: unique ids, fields, types, that every picture exists and has the size given in `data/art.js`, covers, links, and pictures that nothing uses |
 | `npm run test:smoke` | Opens the site in a browser and tries search, filters, sorting, a monster page, the viewer, the gallery and the random button |
 | `npm run check` | All three |
+| `npm run private-site -- FOLDER` | Makes the copy for the private page on claude.ai |
 | `npm run serve` | Serves the site at http://127.0.0.1:8000/ |
 
 The same checks run on every pull request (`.github/workflows/ci.yml`).
