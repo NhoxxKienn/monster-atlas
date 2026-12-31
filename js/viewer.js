@@ -30,9 +30,14 @@
   $('view').onclose = () => {
     if (history.state?.viewer) history.back();
   };
-  addEventListener('popstate', () => {
-    if ($('view').open && !history.state?.viewer) $('view').close();
-  });
+  // The forward button or a reload can bring back a viewer step without its picture. Make it an ordinary step.
+  const settle = () => {
+    if ($('view').open) {
+      if (!history.state?.viewer) $('view').close();
+    } else if (history.state?.viewer) history.replaceState(null, '');
+  };
+  addEventListener('popstate', settle);
+  settle();
   $('vt').onclick = (e) => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;

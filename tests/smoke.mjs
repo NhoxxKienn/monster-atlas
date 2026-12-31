@@ -102,6 +102,19 @@ try {
     await page.goBack();
     await page.locator("#view").waitFor({ state: "hidden" });
     assert.equal(new URL(page.url()).hash, "#hydra");
+    // Forward, or a reload with the picture open, must not leave a step that keeps the next picture open.
+    const openThenBack = async () => {
+      await page.locator("#one .zoom").first().click();
+      await page.locator("#view[open]").waitFor();
+      await page.goBack();
+      await page.locator("#view").waitFor({ state: "hidden" });
+    };
+    await page.goForward();
+    await openThenBack();
+    await page.locator("#one .zoom").first().click();
+    await page.locator("#view[open]").waitFor();
+    await page.reload();
+    await openThenBack();
     await page.goto(`${base}#gallery`);
     await page.selectOption("#gshow", "all");
     await page.locator("#wall .zoom").first().click();
