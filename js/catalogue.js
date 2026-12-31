@@ -73,6 +73,8 @@
   document.querySelector('.find').onsubmit = (e) => {
     e.preventDefault();
     draw();
+    // Puts away the keyboard on phones, which would cover the results.
+    $('q').blur();
     $('cat').scrollIntoView();
   };
   $('clear').onclick = () => {

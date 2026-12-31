@@ -66,11 +66,11 @@ try {
     assert.deepEqual(names, [...names].sort(new Intl.Collator("en").compare));
   });
 
-  await step("prepared covers and CSS crops stay separate from detail pictures", async () => {
+  await step("cards show the small card picture, not a full one", async () => {
     const prepared = page.locator('#grid a[href="#koschei"]');
-    assert.equal(await prepared.locator("img").getAttribute("src"), "images/koschei/cover.jpg");
-    const crop = page.locator('#grid a[href="#cherufe"] img.crop');
-    assert.equal(await crop.getAttribute("src"), "images/cherufe/02.jpg");
+    assert.equal(await prepared.locator("img").getAttribute("src"), "images/koschei/card.jpg");
+    const sources = await page.locator("#grid img").evaluateAll((all) => all.map((img) => img.getAttribute("src")));
+    assert.ok(sources.every((src) => src.endsWith("/card.jpg")));
     await prepared.click();
     await page.locator("#one h1").waitFor();
     assert.equal(await page.locator("#one figure img").getAttribute("src"), "images/koschei/01.jpg");
@@ -107,6 +107,37 @@ try {
     assert.equal(await page.locator("#view[open]").count(), 0);
     await page.click("#one .back");
     await page.locator("#list").waitFor({ state: "visible" });
+  });
+
+  await step("the back button closes the viewer, and its link opens the monster", async () => {
+    await page.goto(`${base}#hydra`);
+    await page.locator("#one .zoom").first().click();
+    await page.locator("#view[open]").waitFor();
+    await page.goBack();
+    await page.locator("#view").waitFor({ state: "hidden" });
+    assert.equal(new URL(page.url()).hash, "#hydra");
+    // Forward, or a reload with the picture open, must not leave a step that keeps the next picture open.
+    const openThenBack = async () => {
+      await page.locator("#one .zoom").first().click();
+      await page.locator("#view[open]").waitFor();
+      await page.goBack();
+      await page.locator("#view").waitFor({ state: "hidden" });
+    };
+    await page.goForward();
+    await openThenBack();
+    await page.locator("#one .zoom").first().click();
+    await page.locator("#view[open]").waitFor();
+    await page.reload();
+    await openThenBack();
+    await page.goto(`${base}#gallery`);
+    await page.selectOption("#gshow", "all");
+    await page.locator("#wall .zoom").first().click();
+    await page.locator("#vt a").first().click();
+    await page.locator("#one h1").waitFor();
+    assert.equal(await page.locator("#view[open]").count(), 0);
+    await page.goBack();
+    await page.locator("#gal").waitFor({ state: "visible" });
+    await page.selectOption("#gshow", "");
   });
 
   await step("gallery filters", async () => {
