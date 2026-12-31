@@ -2,6 +2,8 @@
   const { $, esc, many, catalogue, thumbnail, plate, credit } = Atlas;
   const card = (m, t) =>
     `<a class="card" href="#${esc(m.id)}">${plate(m)}<h3>${esc(m.name)}</h3><p>${esc(typeof t === 'string' ? t : $('sort').value === 'old' ? m.source : m.culture)}</p></a>`;
+  const relative = ({ monster: m, type, why }) =>
+    `<a class="card" href="#${esc(m.id)}">${plate(m)}<h3>${esc(m.name)}</h3><p>${esc(m.culture)}</p><p class="why"><b>${type === 'kin' ? 'Kin' : 'Lookalike'}</b> ${esc(why)}</p></a>`;
   let region = '';
   $('n').textContent = catalogue.monsters.length;
   $('kind').innerHTML =
@@ -31,7 +33,8 @@
     const P = catalogue.picturesFor(m),
       a = P[0],
       { previous: p, next: n } = catalogue.neighboursOf(m),
-      kin = catalogue.relatedTo(m),
+      related = catalogue.relatedTo(m),
+      nearby = catalogue.sameRegionAs(m, { except: related.map((r) => r.monster) }),
       links = catalogue.linksFor(m);
     const row = (t, d) => `<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`;
     $('one').innerHTML =
@@ -47,8 +50,9 @@
       }</div>
  <div><h1 tabindex="-1">${esc(m.name)}</h1><p class="aka">${esc(m.aka)}</p><p class="lead">${esc(m.short)}</p><section class="tale"><h2>${esc(m.title)}</h2>${m.story.map((x) => `<p>${esc(x)}</p>`).join('')}</section>
  <dl>${row('Origin', m.culture + ', ' + m.region)}${row('Early source', m.source)}${row('Appearance', m.look)}${row('Weakness', m.defence)}${row('In art', m.art)}${row('Type', catalogue.kinds[m.kind])}${links.length ? `<div><dt>Read more</dt><dd>${links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('<br>')}</dd></div>` : ''}</dl></div></div>
+ ${related.length ? `<section class="related"><h2>Related monsters</h2><p>Kin share a story, a family or an origin. Lookalikes only resemble each other, or a link is suspected.</p><div class="grid">${related.map(relative).join('')}</div></section>` : ''}
  <div class="step"><a href="#${p.id}">Previous: ${esc(p.name)}</a><a href="#${n.id}">Next: ${esc(n.name)}</a></div>
- <h2>More from ${esc(m.region)}</h2><div class="grid">${kin.map(card).join('')}</div>`;
+ ${nearby.length ? `<h2>More from ${esc(m.region)}</h2><div class="grid">${nearby.map(card).join('')}</div>` : ''}`;
     $('one').querySelector('.sheet').onclick = (e) => {
       const b = e.target.closest('.zoom');
       if (b)
@@ -69,6 +73,8 @@
   document.querySelector('.find').onsubmit = (e) => {
     e.preventDefault();
     draw();
+    // Puts away the keyboard on phones, which would cover the results.
+    $('q').blur();
     $('cat').scrollIntoView();
   };
   $('clear').onclick = () => {

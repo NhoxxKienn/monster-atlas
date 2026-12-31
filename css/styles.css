@@ -270,11 +270,6 @@ select {
   position: absolute;
   inset: 0;
 }
-.card .plate img.crop {
-  inset: auto;
-  height: auto;
-  max-width: none;
-}
 .card h3 {
   font-size: 20px;
   margin: 12px 0 2px;
@@ -465,6 +460,9 @@ figcaption {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
+html:has(#view[open]) {
+  overflow: hidden;
+}
 #view::backdrop {
   background: #1b1310;
 }
@@ -543,6 +541,24 @@ dd {
   font-size: 26px;
   margin-bottom: 18px;
 }
+.related {
+  margin-top: 44px;
+}
+#one .related h2 {
+  margin-bottom: 6px;
+}
+.related > p {
+  color: var(--soft);
+  max-width: 62ch;
+  margin-bottom: 18px;
+}
+.card .why {
+  color: var(--ink);
+  margin-top: 6px;
+}
+.why b {
+  color: var(--red);
+}
 footer {
   background: var(--black);
   color: var(--bone);
@@ -610,5 +626,14 @@ footer div {
   }
   nav a:first-child {
     width: 100%;
+  }
+}
+@media (max-width: 380px) {
+  nav {
+    column-gap: 12px;
+  }
+  nav a:not(:first-child),
+  nav button {
+    font-size: 15px;
   }
 }

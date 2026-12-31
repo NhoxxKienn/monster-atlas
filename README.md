@@ -14,13 +14,15 @@ It is a plain website without a build step: open `index.html` in a browser. It i
 | `css/styles.css` | All styles (`fonts/fonts.css` has the fonts) |
 | `data/monsters-1.js`, `data/monsters-2.js` | The texts about the monsters |
 | `data/links.js` | The "Read more" links |
+| `data/related.js` | The "Related monsters": pairs with a reason, shown on both pages. `kin` is the same story, family or origin, `alike` a resemblance or a suspected link |
 | `data/art.js` | The list of pictures, with artist, licence and source |
 | `data/covers.js`, `data/kinds.js`, `data/emblems.js` | Card covers, the types of monster, and the emblems shown when there is no picture |
-| `images/<monster-id>/` | Pictures numbered `01.jpg`, `02.jpg`, etc. in `data/art.js` list order; `cover.jpg` is a separate prepared card crop |
+| `images/<monster-id>/` | Pictures numbered `01.jpg`, `02.jpg`, etc. in `data/art.js` list order; `card.jpg` is the small picture on the card, made by `npm run cards`; `cover.jpg` is a separate prepared crop that some cards are made from |
 | `js/artwork-path.js` | Shared naming rule for the site and validator |
 | `js/util.js`, `js/domain.js` | Small helpers, and the catalogue domain model |
 | `js/data.js` | The adapter from the data files to the catalogue |
 | `js/images.js` | Picture loading, cards' pictures and credits |
+| `tools/cards.mjs`, `tools/cards.json` | Makes the card pictures, and remembers what each was made from |
 | `js/catalogue.js` | Search, filters, the list and the page of one monster |
 | `js/gallery.js`, `js/viewer.js` | The gallery and the picture viewer |
 | `js/hero.js` | The Hydra drawing on the home page |
@@ -43,6 +45,7 @@ You need Node 20 or later. Run `npm ci` once, and `npx playwright install chromi
 | Command | What |
 | --- | --- |
 | `npm run format` / `npm run format:check` | Format, or check the format of, the code and CSS with Prettier. The data files in `data/` are left alone |
+| `npm run cards` | Makes the small card pictures again where the picture or its crop in `data/covers.js` changed. Run it after changing either |
 | `npm run version` | Updates the `?v=` numbers in `index.html`. Run it after changing anything in `js/`, `css/`, `data/` or `fonts/fonts.css`, so that browsers do not mix old and new files |
 | `npm run validate` | Checks the data: unique ids, fields, types, that every picture exists and has the size given in `data/art.js`, covers, links, and pictures that nothing uses |
 | `npm run test:smoke` | Opens the site in a browser and tries search, filters, sorting, a monster page, the viewer, the gallery and the random button |
